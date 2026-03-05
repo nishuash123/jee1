@@ -1,0 +1,1712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JEE Vault 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Sora:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#07070c;--s1:#0f0f18;--s2:#141420;--s3:#1a1a2a;--s4:#222235;--s5:#2a2a40;
+  --border:rgba(255,255,255,0.06);--border2:rgba(255,255,255,0.11);--border3:rgba(255,255,255,0.18);
+  --orange:#ff6b2b;--orange2:#ff9558;--blue:#4d9fff;--blue2:#7bb8ff;
+  --green:#00e887;--green2:#33ffaa;--red:#ff3355;--yellow:#ffd060;
+  --purple:#9b6dff;--pink:#ff6de0;--cyan:#00d4ff;
+  --text:#eeeef8;--dim:#4a4a6e;--dim2:#7777aa;--dim3:#aaaacc;
+  --sidebar-w:260px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;font-size:15px;}
+body{background:var(--bg);color:var(--text);font-family:'Sora',sans-serif;min-height:100vh;overflow-x:hidden;cursor:default;}
+
+/* WALLPAPER */
+#wallpaper{position:fixed;inset:0;z-index:0;background-size:cover;background-position:center;opacity:0.12;transition:all 0.5s;pointer-events:none;}
+
+/* BG ORBS */
+.orbs{position:fixed;inset:0;pointer-events:none;z-index:0;}
+.orb{position:absolute;border-radius:50%;filter:blur(100px);opacity:0.08;animation:drift 18s ease-in-out infinite;}
+.orb1{width:700px;height:700px;background:var(--orange);top:-300px;left:-300px;}
+.orb2{width:600px;height:600px;background:var(--blue);bottom:-300px;right:-300px;animation-delay:-6s;}
+.orb3{width:400px;height:400px;background:var(--purple);top:30%;left:35%;animation-delay:-12s;}
+@keyframes drift{0%,100%{transform:translate(0,0) scale(1);}33%{transform:translate(50px,-40px) scale(1.05);}66%{transform:translate(-40px,50px) scale(0.95);}}
+
+/* AUTH */
+#auth{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;background:var(--bg);}
+.auth-box{background:var(--s1);border:1px solid var(--border2);border-radius:28px;padding:52px 44px;text-align:center;width:440px;max-width:92vw;position:relative;overflow:hidden;}
+.auth-box::before{content:'';position:absolute;top:-50px;left:50%;transform:translateX(-50%);width:300px;height:300px;background:radial-gradient(circle,rgba(255,107,43,0.15),transparent 70%);pointer-events:none;}
+.auth-logo{font-family:'Clash Display',sans-serif;font-size:60px;font-weight:700;background:linear-gradient(135deg,var(--orange),var(--yellow));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:-1px;line-height:1;}
+.auth-tagline{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--dim2);letter-spacing:3px;text-transform:uppercase;margin:8px 0 28px;}
+.auth-desc{font-size:14px;color:var(--dim3);line-height:1.7;margin-bottom:32px;}
+.google-btn{display:flex;align-items:center;justify-content:center;gap:12px;background:#fff;color:#1a1a2a;border:none;border-radius:14px;padding:15px 28px;font-family:'Sora',sans-serif;font-size:15px;font-weight:600;cursor:pointer;width:100%;transition:all 0.25s;box-shadow:0 4px 20px rgba(0,0,0,0.3);}
+.google-btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,0,0,0.4);}
+.auth-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:24px;}
+.auth-feat{background:var(--s2);border:1px solid var(--border);border-radius:12px;padding:12px 8px;font-size:11px;color:var(--dim2);text-align:center;}
+.auth-feat .fe{font-size:20px;display:block;margin-bottom:5px;}
+
+/* LOADING */
+#loading{position:fixed;inset:0;z-index:999;background:var(--bg);display:none;align-items:center;justify-content:center;flex-direction:column;gap:16px;}
+.loader-ring{width:48px;height:48px;border:3px solid var(--s3);border-top:3px solid var(--orange);border-radius:50%;animation:spin 0.7s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* APP SHELL */
+#app{display:none;min-height:100vh;position:relative;z-index:1;}
+
+/* SIDEBAR */
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:var(--sidebar-w);background:rgba(15,15,24,0.95);backdrop-filter:blur(20px);border-right:1px solid var(--border);display:flex;flex-direction:column;z-index:100;overflow-y:auto;}
+.sidebar::-webkit-scrollbar{width:0;}
+.logo-wrap{padding:22px 20px 16px;border-bottom:1px solid var(--border);}
+.logo-wrap h1{font-family:'Clash Display',sans-serif;font-size:30px;font-weight:700;background:linear-gradient(135deg,var(--orange),var(--yellow));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:-0.5px;line-height:1;}
+.logo-wrap p{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--dim);letter-spacing:2px;margin-top:3px;}
+
+/* USER CARD IN SIDEBAR */
+.user-card{margin:12px;background:var(--s2);border:1px solid var(--border);border-radius:14px;padding:14px;cursor:pointer;transition:all 0.2s;}
+.user-card:hover{border-color:var(--border2);}
+.user-card-inner{display:flex;align-items:center;gap:11px;}
+.user-av{width:42px;height:42px;border-radius:12px;object-fit:cover;flex-shrink:0;background:var(--s3);display:flex;align-items:center;justify-content:center;font-size:22px;overflow:hidden;}
+.user-av img{width:100%;height:100%;object-fit:cover;border-radius:12px;}
+.user-info{flex:1;min-width:0;}
+.user-name{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.user-status{font-family:'JetBrains Mono',monospace;font-size:10px;margin-top:3px;display:flex;align-items:center;gap:5px;}
+.status-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;}
+
+/* NAV */
+.nav-section{padding:8px 10px;}
+.nav-section-label{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--dim);text-transform:uppercase;letter-spacing:1.5px;padding:6px 8px 4px;}
+.nav-btn{display:flex;align-items:center;gap:11px;padding:11px 12px;border-radius:11px;cursor:pointer;color:var(--dim2);font-size:14px;font-weight:500;transition:all 0.15s;border:none;background:none;width:100%;text-align:left;position:relative;}
+.nav-btn:hover{color:var(--text);background:var(--s2);}
+.nav-btn.active{color:var(--orange);background:rgba(255,107,43,0.1);border:1px solid rgba(255,107,43,0.15);}
+.nav-btn.active .nav-icon{filter:drop-shadow(0 0 6px var(--orange));}
+.nav-icon{font-size:18px;width:22px;text-align:center;flex-shrink:0;}
+.nav-badge{margin-left:auto;background:var(--red);color:#fff;font-size:9px;font-weight:700;padding:2px 6px;border-radius:8px;font-family:'JetBrains Mono',monospace;}
+
+/* COUNTDOWN IN SIDEBAR */
+.cd-widget{margin:10px;background:linear-gradient(135deg,rgba(255,107,43,0.1),rgba(77,159,255,0.05));border:1px solid rgba(255,107,43,0.2);border-radius:14px;padding:14px;}
+.cd-widget p{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--dim2);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px;}
+.cd-nums{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;}
+.cd-num{text-align:center;background:var(--s2);border-radius:8px;padding:6px 4px;}
+.cd-num .n{font-family:'Clash Display',sans-serif;font-size:24px;font-weight:700;color:var(--orange);line-height:1;}
+.cd-num .l{font-size:8px;color:var(--dim);font-family:'JetBrains Mono',monospace;margin-top:2px;}
+
+/* MAIN CONTENT */
+.main{margin-left:var(--sidebar-w);min-height:100vh;display:flex;flex-direction:column;}
+
+/* TOPBAR */
+.topbar{position:sticky;top:0;z-index:50;padding:14px 28px;background:rgba(7,7,12,0.85);backdrop-filter:blur(24px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.topbar-l{display:flex;align-items:center;gap:14px;}
+.topbar-title{font-family:'Clash Display',sans-serif;font-size:22px;font-weight:700;letter-spacing:-0.3px;}
+.online-pill{display:flex;align-items:center;gap:6px;padding:5px 12px;background:rgba(0,232,135,0.08);border:1px solid rgba(0,232,135,0.2);border-radius:20px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--green);}
+.online-pill .dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.5;transform:scale(0.8);}}
+.topbar-r{display:flex;align-items:center;gap:10px;}
+.tb-btn{background:var(--s2);border:1px solid var(--border);border-radius:10px;padding:8px 14px;color:var(--dim2);font-size:12px;cursor:pointer;transition:all 0.2s;font-family:'Sora',sans-serif;}
+.tb-btn:hover{border-color:var(--border2);color:var(--text);}
+.clock{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--dim2);}
+
+/* CONTENT */
+.content{flex:1;padding:24px 28px;overflow-y:auto;}
+.content::-webkit-scrollbar{width:5px;}
+.content::-webkit-scrollbar-thumb{background:var(--s4);border-radius:3px;}
+.page{display:none;animation:fadeUp 0.3s ease;}
+.page.active{display:block;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+
+/* HEADINGS */
+.page-title{font-family:'Clash Display',sans-serif;font-size:36px;font-weight:700;letter-spacing:-0.5px;margin-bottom:22px;}
+.page-title .accent{background:linear-gradient(135deg,var(--orange),var(--yellow));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.section-label{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--dim2);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:12px;}
+
+/* CARDS */
+.card{background:var(--s1);border:1px solid var(--border);border-radius:18px;padding:22px;}
+.card-sm{padding:16px;}
+.card:hover{border-color:var(--border2);}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;}
+
+/* STAT CARDS */
+.stat{background:var(--s1);border:1px solid var(--border);border-radius:16px;padding:20px;position:relative;overflow:hidden;transition:all 0.25s;}
+.stat:hover{transform:translateY(-3px);border-color:var(--border2);}
+.stat::before{content:'';position:absolute;bottom:-20px;right:-20px;width:80px;height:80px;border-radius:50%;filter:blur(30px);opacity:0.3;}
+.stat.o::before{background:var(--orange);}
+.stat.b::before{background:var(--blue);}
+.stat.g::before{background:var(--green);}
+.stat.p::before{background:var(--purple);}
+.stat.y::before{background:var(--yellow);}
+.stat-n{font-family:'Clash Display',sans-serif;font-size:42px;font-weight:700;line-height:1;}
+.stat.o .stat-n{color:var(--orange);}
+.stat.b .stat-n{color:var(--blue);}
+.stat.g .stat-n{color:var(--green);}
+.stat.p .stat-n{color:var(--purple);}
+.stat.y .stat-n{color:var(--yellow);}
+.stat-l{font-size:13px;color:var(--dim2);margin-top:5px;}
+.stat-delta{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--green);margin-top:3px;}
+
+/* INPUTS */
+.inp{background:var(--s2);border:1px solid var(--border);border-radius:10px;padding:10px 14px;color:var(--text);font-family:'Sora',sans-serif;font-size:14px;outline:none;transition:all 0.2s;width:100%;}
+.inp:focus{border-color:rgba(255,107,43,0.45);background:var(--s3);}
+.inp::placeholder{color:var(--dim);}
+select.inp option{background:var(--s2);}
+textarea.inp{resize:vertical;min-height:80px;}
+.field{margin-bottom:12px;}
+.field-label{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--dim2);text-transform:uppercase;letter-spacing:1px;margin-bottom:5px;display:block;}
+
+/* BUTTONS */
+.btn{background:var(--orange);color:#000;border:none;border-radius:10px;padding:10px 18px;font-family:'Sora',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:all 0.2s;display:inline-flex;align-items:center;gap:7px;}
+.btn:hover{background:var(--orange2);transform:translateY(-1px);}
+.btn:active{transform:scale(0.97);}
+.btn-ghost{background:var(--s2);color:var(--text);border:1px solid var(--border);}
+.btn-ghost:hover{background:var(--s3);border-color:var(--border2);}
+.btn-green{background:var(--green);color:#000;}
+.btn-green:hover{background:var(--green2);}
+.btn-red{background:var(--red);color:#fff;}
+.btn-red:hover{opacity:0.85;}
+.btn-blue{background:var(--blue);color:#000;}
+.btn-sm{padding:7px 13px;font-size:12px;border-radius:8px;}
+.btn-xs{padding:4px 10px;font-size:11px;border-radius:7px;}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;}
+.flex1{flex:1;}
+.mb16{margin-bottom:16px;}
+.mb20{margin-bottom:20px;}
+.mb12{margin-bottom:12px;}
+.mt12{margin-top:12px;}
+.mt16{margin-top:16px;}
+.divider{height:1px;background:var(--border);margin:16px 0;}
+
+/* PROGRESS */
+.prog-track{height:7px;background:var(--s3);border-radius:4px;overflow:hidden;}
+.prog-fill{height:100%;border-radius:4px;transition:width 0.7s cubic-bezier(.4,0,.2,1);}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:4px 11px;border-radius:20px;font-size:11px;font-weight:600;font-family:'JetBrains Mono',monospace;}
+.chip-phy{background:rgba(77,159,255,0.15);color:var(--blue);}
+.chip-chem{background:rgba(255,51,85,0.15);color:var(--red);}
+.chip-math{background:rgba(0,232,135,0.15);color:var(--green);}
+
+/* ===== DASHBOARD ===== */
+.dash-friend-row{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--s2);border-radius:11px;border:1px solid var(--border);margin-bottom:7px;transition:all 0.2s;}
+.dash-friend-row:hover{border-color:var(--border2);}
+.dash-av{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;overflow:hidden;}
+.dash-av img{width:100%;height:100%;object-fit:cover;border-radius:10px;}
+.dash-fn{font-size:14px;font-weight:600;flex:1;}
+.live-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;background:rgba(0,232,135,0.1);border:1px solid rgba(0,232,135,0.25);border-radius:20px;font-size:9px;font-family:'JetBrains Mono',monospace;color:var(--green);}
+.live-badge .ld{width:5px;height:5px;border-radius:50%;background:var(--green);animation:pulse 2s infinite;}
+.study-timer-live{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--orange);font-weight:700;}
+
+/* ===== POMODORO ===== */
+.pomo-container{display:flex;flex-direction:column;align-items:center;padding:10px 0 24px;}
+.pomo-ring{position:relative;width:220px;height:220px;margin-bottom:22px;}
+.pomo-ring svg{transform:rotate(-90deg);}
+.pbg{fill:none;stroke:var(--s3);stroke-width:12;}
+.pfg{fill:none;stroke-width:12;stroke-linecap:round;stroke-dasharray:628;transition:stroke-dashoffset 1s linear,stroke 0.4s;}
+.pomo-inner{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.pomo-time{font-family:'Clash Display',sans-serif;font-size:56px;font-weight:700;line-height:1;letter-spacing:2px;}
+.pomo-sublabel{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--dim2);margin-top:6px;text-transform:uppercase;letter-spacing:1.5px;}
+.pomo-streak{display:flex;gap:6px;margin-bottom:18px;}
+.ps-dot{width:12px;height:12px;border-radius:50%;background:var(--s3);transition:all 0.3s;}
+.ps-dot.done{background:var(--orange);box-shadow:0 0 10px rgba(255,107,43,0.6);}
+.pomo-presets{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;margin-bottom:18px;}
+.pp{padding:7px 15px;background:var(--s2);border:1px solid var(--border);border-radius:9px;font-size:12px;font-weight:600;cursor:pointer;transition:all 0.2s;color:var(--dim2);font-family:'JetBrains Mono',monospace;}
+.pp:hover,.pp.on{background:rgba(255,107,43,0.12);border-color:rgba(255,107,43,0.4);color:var(--orange);}
+.pomo-btns{display:flex;gap:9px;justify-content:center;}
+
+/* FOCUS OVERLAY */
+#focus-overlay{position:fixed;inset:0;background:#000;z-index:900;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;}
+#focus-overlay.on{display:flex;}
+.fo-subject{font-family:'JetBrains Mono',monospace;font-size:13px;color:rgba(255,255,255,0.3);letter-spacing:3px;text-transform:uppercase;}
+.fo-time{font-family:'Clash Display',sans-serif;font-size:130px;font-weight:700;color:var(--orange);letter-spacing:6px;line-height:1;text-shadow:0 0 80px rgba(255,107,43,0.4);}
+.fo-label{font-family:'JetBrains Mono',monospace;font-size:12px;color:rgba(255,255,255,0.2);letter-spacing:4px;}
+.fo-quote{font-family:'Clash Display',sans-serif;font-size:20px;color:rgba(255,255,255,0.08);position:absolute;bottom:50px;letter-spacing:3px;}
+.fo-exit{position:absolute;top:24px;right:24px;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);color:rgba(255,255,255,0.3);border-radius:9px;padding:8px 16px;font-size:12px;cursor:pointer;font-family:'JetBrains Mono',monospace;transition:all 0.2s;}
+.fo-exit:hover{color:var(--text);background:rgba(255,255,255,0.1);}
+
+/* ===== SCHEDULE ===== */
+.slot{display:flex;align-items:center;gap:12px;padding:13px 16px;background:var(--s2);border-radius:13px;border:1px solid var(--border);cursor:pointer;transition:all 0.2s;margin-bottom:8px;}
+.slot:hover{border-color:var(--border2);}
+.slot.done{opacity:0.4;}
+.slot.done .slot-name{text-decoration:line-through;}
+.slot-bar{width:4px;height:38px;border-radius:3px;flex-shrink:0;}
+.slot-time{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--dim2);width:80px;flex-shrink:0;}
+.slot-info{flex:1;}
+.slot-name{font-size:14px;font-weight:600;}
+.slot-tag{font-size:11px;color:var(--dim2);margin-top:2px;}
+.slot-chk{width:22px;height:22px;border-radius:7px;border:1.5px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;transition:all 0.2s;}
+.slot.done .slot-chk{background:var(--green);border-color:var(--green);color:#000;}
+
+/* ===== DISCORD CHAT ===== */
+.discord-layout{display:flex;height:580px;background:var(--s1);border:1px solid var(--border);border-radius:18px;overflow:hidden;}
+.dc-sidebar{width:220px;background:rgba(10,10,18,0.9);border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0;}
+.dc-server-name{padding:16px;border-bottom:1px solid var(--border);font-size:15px;font-weight:700;display:flex;align-items:center;justify-content:space-between;}
+.dc-section{padding:16px 8px 6px;}
+.dc-section-label{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--dim);text-transform:uppercase;letter-spacing:1px;padding:0 8px;margin-bottom:4px;}
+.dc-channel{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:8px;cursor:pointer;color:var(--dim2);font-size:14px;font-weight:500;transition:all 0.15s;}
+.dc-channel:hover{background:rgba(255,255,255,0.05);color:var(--text);}
+.dc-channel.active{background:rgba(255,107,43,0.12);color:var(--text);}
+.dc-channel-hash{color:var(--dim);font-size:18px;flex-shrink:0;}
+.dc-channel-badge{margin-left:auto;background:var(--red);color:#fff;font-size:8px;font-weight:700;padding:1px 5px;border-radius:8px;font-family:'JetBrains Mono',monospace;}
+.dc-online-section{padding:12px 8px;margin-top:auto;border-top:1px solid var(--border);}
+.dc-online-label{font-family:'JetBrains Mono',monospace;font-size:9px;color:var(--dim);text-transform:uppercase;letter-spacing:1px;padding:0 8px;margin-bottom:6px;}
+.dc-online-user{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:7px;}
+.dc-online-av{width:28px;height:28px;border-radius:8px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+.dc-online-av img{width:100%;height:100%;object-fit:cover;}
+.dc-online-name{font-size:12px;color:var(--dim2);}
+.dc-main{flex:1;display:flex;flex-direction:column;min-width:0;}
+.dc-header{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;}
+.dc-header-hash{color:var(--dim2);font-size:20px;}
+.dc-header-name{font-size:15px;font-weight:700;}
+.dc-header-desc{font-size:12px;color:var(--dim2);margin-left:auto;}
+.dc-msgs{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:3px;}
+.dc-msgs::-webkit-scrollbar{width:4px;}
+.dc-msgs::-webkit-scrollbar-thumb{background:var(--s4);border-radius:2px;}
+.dc-msg{display:flex;gap:12px;padding:4px 8px;border-radius:8px;transition:background 0.15s;}
+.dc-msg:hover{background:rgba(255,255,255,0.03);}
+.dc-msg.mine{background:rgba(255,107,43,0.04);}
+.dc-msg-av{width:38px;height:38px;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;margin-top:2px;}
+.dc-msg-av img{width:100%;height:100%;object-fit:cover;}
+.dc-msg-right{flex:1;min-width:0;}
+.dc-msg-header{display:flex;align-items:baseline;gap:8px;margin-bottom:3px;}
+.dc-msg-name{font-size:14px;font-weight:700;}
+.dc-msg-name.me{color:var(--orange);}
+.dc-msg-time{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--dim);}
+.dc-msg-text{font-size:14px;line-height:1.55;color:var(--dim3);word-break:break-word;}
+.dc-msg-reactions{display:flex;gap:5px;margin-top:5px;flex-wrap:wrap;}
+.dc-reaction{padding:3px 8px;background:var(--s3);border:1px solid var(--border);border-radius:20px;font-size:12px;cursor:pointer;transition:all 0.15s;display:flex;align-items:center;gap:4px;}
+.dc-reaction:hover{background:rgba(255,107,43,0.1);border-color:rgba(255,107,43,0.3);}
+.dc-reaction span{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--dim2);}
+.dc-input-area{padding:14px 16px;border-top:1px solid var(--border);}
+.dc-emoji-row{display:flex;gap:7px;margin-bottom:10px;}
+.dc-emoji{font-size:18px;cursor:pointer;padding:3px;border-radius:6px;transition:transform 0.15s;}
+.dc-emoji:hover{transform:scale(1.3);}
+.dc-input-row{display:flex;gap:9px;align-items:flex-end;}
+.dc-inp{flex:1;background:var(--s2);border:1px solid var(--border);border-radius:11px;padding:11px 15px;color:var(--text);font-family:'Sora',sans-serif;font-size:14px;outline:none;resize:none;max-height:120px;min-height:44px;transition:border-color 0.2s;}
+.dc-inp:focus{border-color:rgba(255,107,43,0.35);}
+
+/* ===== FRIENDS ===== */
+.friend-card{display:flex;align-items:flex-start;gap:14px;padding:18px;background:var(--s2);border-radius:16px;border:1px solid var(--border);margin-bottom:10px;transition:all 0.25s;cursor:pointer;}
+.friend-card:hover{border-color:var(--border2);transform:translateY(-2px);}
+.f-av-wrap{position:relative;flex-shrink:0;}
+.f-av{width:50px;height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;overflow:hidden;}
+.f-av img{width:100%;height:100%;object-fit:cover;border-radius:14px;}
+.f-status-dot{position:absolute;bottom:-2px;right:-2px;width:13px;height:13px;border-radius:50%;border:2px solid var(--s2);}
+.f-body{flex:1;min-width:0;}
+.f-name{font-size:16px;font-weight:700;}
+.f-bio{font-size:12px;color:var(--dim2);margin-top:2px;}
+.f-topic{font-size:12px;color:var(--orange);margin-top:3px;font-family:'JetBrains Mono',monospace;}
+.f-stats-row{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;}
+.f-stat-chip{display:flex;align-items:center;gap:5px;padding:5px 10px;background:var(--s3);border-radius:8px;font-size:12px;}
+.f-stat-chip .val{font-family:'JetBrains Mono',monospace;font-weight:700;}
+.f-actions{display:flex;gap:6px;margin-top:10px;}
+.f-expand{background:var(--s3);border:1px solid var(--border);border-radius:10px;padding:12px 16px;margin-top:8px;display:none;}
+.f-expand.open{display:block;}
+.f-detail-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.f-detail-item{background:var(--s2);border-radius:9px;padding:10px;text-align:center;}
+.f-detail-val{font-family:'Clash Display',sans-serif;font-size:22px;font-weight:700;}
+.f-detail-lbl{font-size:10px;color:var(--dim2);margin-top:2px;}
+
+/* ===== LEADERBOARD ===== */
+.lb-row{display:flex;align-items:center;gap:13px;padding:14px 18px;background:var(--s2);border-radius:14px;border:1px solid var(--border);margin-bottom:8px;transition:all 0.2s;}
+.lb-row:hover{border-color:var(--border2);}
+.lb-row.rank1{background:linear-gradient(135deg,rgba(255,208,96,0.08),rgba(255,208,96,0.02));border-color:rgba(255,208,96,0.25);}
+.lb-row.rank2{background:linear-gradient(135deg,rgba(180,180,200,0.06),transparent);border-color:rgba(180,180,200,0.15);}
+.lb-row.rank3{background:linear-gradient(135deg,rgba(205,127,50,0.06),transparent);border-color:rgba(205,127,50,0.15);}
+.lb-rank{font-family:'Clash Display',sans-serif;font-size:24px;font-weight:700;width:36px;flex-shrink:0;text-align:center;}
+.rank1 .lb-rank{color:var(--yellow);}
+.rank2 .lb-rank{color:#c0c0d0;}
+.rank3 .lb-rank{color:#cd7f32;}
+.lb-av{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;overflow:hidden;}
+.lb-av img{width:100%;height:100%;object-fit:cover;border-radius:12px;}
+.lb-info{flex:1;}
+.lb-name{font-size:15px;font-weight:700;}
+.lb-sub{font-size:11px;color:var(--dim2);margin-top:2px;font-family:'JetBrains Mono',monospace;}
+.lb-score{font-family:'Clash Display',sans-serif;font-size:26px;font-weight:700;color:var(--orange);}
+.lb-badge{padding:4px 10px;border-radius:20px;font-size:10px;font-family:'JetBrains Mono',monospace;font-weight:700;}
+
+/* ===== WHITEBOARD/NOTES ===== */
+.notes-tabs{display:flex;gap:6px;margin-bottom:14px;}
+.notes-tab{padding:8px 16px;background:var(--s2);border:1px solid var(--border);border-radius:9px;font-size:13px;cursor:pointer;transition:all 0.2s;color:var(--dim2);}
+.notes-tab.active{background:rgba(255,107,43,0.12);border-color:rgba(255,107,43,0.35);color:var(--orange);}
+.notes-editor{width:100%;min-height:350px;background:var(--s2);border:1px solid var(--border);border-radius:14px;padding:18px;color:var(--text);font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.7;outline:none;resize:vertical;transition:border-color 0.2s;}
+.notes-editor:focus{border-color:rgba(255,107,43,0.35);}
+
+/* ===== GOALS/HABITS ===== */
+.habit-row{display:flex;align-items:center;gap:12px;padding:13px 16px;background:var(--s2);border-radius:12px;border:1px solid var(--border);margin-bottom:7px;transition:all 0.2s;}
+.habit-row:hover{border-color:var(--border2);}
+.habit-check{width:24px;height:24px;border-radius:7px;border:2px solid var(--border2);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s;flex-shrink:0;}
+.habit-check.done{background:var(--green);border-color:var(--green);color:#000;}
+.habit-name{flex:1;font-size:14px;font-weight:500;}
+.habit-streak{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--orange);}
+
+/* ===== STREAK ===== */
+.streak-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;}
+.streak-day{aspect-ratio:1;border-radius:5px;background:var(--s3);transition:all 0.3s;cursor:default;}
+.streak-day.done{background:var(--green);box-shadow:0 0 8px rgba(0,232,135,0.3);}
+.streak-day.today{border:2px solid var(--orange);}
+
+/* ===== PROFILE ===== */
+.profile-banner{height:140px;border-radius:16px 16px 0 0;background:linear-gradient(135deg,var(--orange),var(--purple));position:relative;margin:-22px -22px 0;overflow:hidden;}
+.profile-banner-img{width:100%;height:100%;object-fit:cover;}
+.profile-av-wrap{margin:-30px 0 0 22px;position:relative;z-index:2;display:inline-block;}
+.profile-av-big{width:72px;height:72px;border-radius:18px;border:4px solid var(--s1);display:flex;align-items:center;justify-content:center;font-size:36px;background:var(--s2);overflow:hidden;}
+.profile-av-big img{width:100%;height:100%;object-fit:cover;border-radius:14px;}
+.profile-info-row{display:flex;align-items:flex-end;justify-content:space-between;padding:10px 22px 20px;}
+.profile-name{font-family:'Clash Display',sans-serif;font-size:28px;font-weight:700;letter-spacing:-0.3px;}
+.profile-bio{font-size:13px;color:var(--dim2);margin-top:4px;}
+.profile-college{font-size:13px;color:var(--orange);margin-top:4px;font-family:'JetBrains Mono',monospace;}
+.emoji-picker{display:flex;flex-wrap:wrap;gap:6px;padding:12px;}
+.ep-emoji{font-size:24px;cursor:pointer;padding:6px;border-radius:8px;transition:all 0.15s;}
+.ep-emoji:hover{background:var(--s3);transform:scale(1.2);}
+
+/* ===== RESOURCES ===== */
+.res-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.res-card{background:var(--s2);border:1px solid var(--border);border-radius:14px;padding:17px;cursor:pointer;transition:all 0.22s;position:relative;overflow:hidden;}
+.res-card:hover{border-color:var(--border2);transform:translateY(-3px);}
+.res-icon{font-size:28px;margin-bottom:10px;}
+.res-name{font-size:14px;font-weight:700;}
+.res-url{font-size:11px;color:var(--dim2);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.res-tag{font-size:9px;padding:3px 8px;border-radius:5px;font-family:'JetBrains Mono',monospace;font-weight:700;margin-top:9px;display:inline-block;}
+.res-del{position:absolute;top:10px;right:10px;background:rgba(255,51,85,0.1);border:1px solid rgba(255,51,85,0.2);color:var(--red);border-radius:6px;padding:3px 7px;font-size:10px;cursor:pointer;opacity:0;transition:opacity 0.2s;}
+.res-card:hover .res-del{opacity:1;}
+
+/* ===== DARES ===== */
+.dare-active{background:linear-gradient(135deg,rgba(255,51,85,0.1),rgba(255,51,85,0.03));border:1px solid rgba(255,51,85,0.3);border-radius:16px;padding:22px;text-align:center;display:none;margin-bottom:16px;}
+.dare-active.show{display:block;}
+.dare-big-emoji{font-size:56px;margin-bottom:10px;}
+.dare-big-text{font-size:20px;font-weight:700;color:var(--red);}
+.dare-big-sub{font-size:12px;color:var(--dim2);margin-top:6px;}
+.dare-item{display:flex;align-items:center;gap:12px;padding:11px 14px;background:rgba(255,51,85,0.05);border:1px solid rgba(255,51,85,0.12);border-radius:11px;margin-bottom:7px;}
+.dare-emoji{font-size:20px;flex-shrink:0;}
+.dare-info{flex:1;}
+.dare-text{font-size:13px;font-weight:600;}
+.dare-trigger{font-size:10px;color:var(--red);font-family:'JetBrains Mono',monospace;margin-top:2px;}
+.spin-btn{background:linear-gradient(135deg,var(--red),var(--orange));color:#fff;border:none;border-radius:12px;padding:13px 26px;font-family:'Sora',sans-serif;font-weight:700;font-size:15px;cursor:pointer;transition:all 0.2s;}
+.spin-btn:hover{transform:scale(1.04);}
+
+/* ===== TODO ===== */
+.todo-item{display:flex;align-items:center;gap:11px;padding:12px 15px;background:var(--s2);border-radius:12px;border:1px solid var(--border);margin-bottom:7px;transition:all 0.2s;}
+.todo-item:hover{border-color:var(--border2);}
+.todo-check{width:22px;height:22px;border-radius:6px;border:2px solid var(--border2);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.2s;flex-shrink:0;}
+.todo-check.done{background:var(--green);border-color:var(--green);color:#000;}
+.todo-text{flex:1;font-size:14px;}
+.todo-item.done-item .todo-text{text-decoration:line-through;color:var(--dim2);}
+.todo-priority{font-size:10px;padding:2px 7px;border-radius:5px;font-family:'JetBrains Mono',monospace;font-weight:700;}
+.pri-high{background:rgba(255,51,85,0.15);color:var(--red);}
+.pri-med{background:rgba(255,208,96,0.15);color:var(--yellow);}
+.pri-low{background:rgba(0,232,135,0.15);color:var(--green);}
+
+/* ===== SPOTIFY ===== */
+.spotify-wrap{background:linear-gradient(135deg,#060e09,#060810,#08060e);border:1px solid rgba(29,185,84,0.18);border-radius:18px;padding:26px;}
+.spot-head{display:flex;align-items:center;gap:14px;margin-bottom:22px;}
+.spot-logo{width:48px;height:48px;background:#1db954;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;flex-shrink:0;}
+.spot-head h3{font-family:'Clash Display',sans-serif;font-size:22px;font-weight:700;color:#1db954;}
+.spot-head p{font-size:12px;color:var(--dim2);margin-top:2px;}
+.now-playing{display:flex;align-items:center;gap:14px;padding:14px 18px;background:rgba(29,185,84,0.07);border:1px solid rgba(29,185,84,0.15);border-radius:14px;margin-bottom:20px;}
+.np-art{font-size:32px;flex-shrink:0;}
+.np-info{flex:1;}
+.np-title{font-size:15px;font-weight:700;}
+.np-artist{font-size:12px;color:var(--dim2);margin-top:2px;}
+.np-wave{display:flex;align-items:flex-end;gap:3px;height:18px;flex-shrink:0;}
+.np-bar{width:3px;background:#1db954;border-radius:2px;}
+.np-bar:nth-child(1){animation:wave 0.7s ease-in-out infinite;}
+.np-bar:nth-child(2){animation:wave 0.7s ease-in-out infinite 0.1s;}
+.np-bar:nth-child(3){animation:wave 0.7s ease-in-out infinite 0.2s;}
+.np-bar:nth-child(4){animation:wave 0.7s ease-in-out infinite 0.3s;}
+@keyframes wave{0%,100%{height:4px;}50%{height:16px;}}
+.pl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px;}
+.pl-card{background:rgba(29,185,84,0.05);border:1px solid rgba(29,185,84,0.1);border-radius:13px;padding:15px;cursor:pointer;transition:all 0.2s;}
+.pl-card:hover{background:rgba(29,185,84,0.1);transform:translateY(-2px);}
+.pl-card.active{border-color:#1db954;background:rgba(29,185,84,0.15);}
+.pl-emoji{font-size:26px;margin-bottom:9px;}
+.pl-name{font-size:13px;font-weight:700;}
+.pl-desc{font-size:11px;color:var(--dim2);margin-top:3px;}
+.spot-link-row{display:flex;gap:9px;margin-bottom:18px;}
+.spot-inp{flex:1;background:rgba(0,0,0,0.3);border:1px solid rgba(29,185,84,0.2);border-radius:11px;padding:11px 15px;color:var(--text);font-family:'Sora',sans-serif;font-size:14px;outline:none;}
+.spot-inp:focus{border-color:#1db954;}
+.spot-btn{background:#1db954;color:#000;border:none;border-radius:11px;padding:11px 18px;font-family:'Sora',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:all 0.2s;}
+.spot-btn:hover{background:#1ed760;}
+.spot-open{display:inline-flex;align-items:center;gap:9px;background:#1db954;color:#000;border:none;border-radius:28px;padding:13px 28px;font-family:'Sora',sans-serif;font-size:15px;font-weight:700;cursor:pointer;text-decoration:none;transition:all 0.2s;}
+.spot-open:hover{background:#1ed760;transform:scale(1.03);}
+
+/* ===== WHITE NOISE ===== */
+.noise-card{background:linear-gradient(135deg,rgba(0,212,255,0.06),rgba(155,109,255,0.04));border:1px solid rgba(0,212,255,0.15);border-radius:16px;padding:20px;}
+.noise-btns{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px;}
+.noise-btn{padding:14px 8px;background:var(--s2);border:1px solid var(--border);border-radius:12px;font-size:24px;cursor:pointer;transition:all 0.2s;text-align:center;}
+.noise-btn:hover{border-color:var(--border2);transform:scale(1.05);}
+.noise-btn.playing{border-color:var(--cyan);background:rgba(0,212,255,0.1);box-shadow:0 0 20px rgba(0,212,255,0.1);}
+.noise-label{font-size:11px;color:var(--dim2);margin-top:5px;font-family:'JetBrains Mono',monospace;}
+.vol-row{display:flex;align-items:center;gap:12px;}
+.vol-slider{-webkit-appearance:none;appearance:none;flex:1;height:5px;background:var(--s3);border-radius:3px;outline:none;}
+.vol-slider::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--cyan);cursor:pointer;}
+
+/* ===== MODAL ===== */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,0.8);backdrop-filter:blur(10px);z-index:300;display:none;align-items:center;justify-content:center;}
+.overlay.open{display:flex;}
+.modal{background:var(--s1);border:1px solid var(--border2);border-radius:20px;padding:28px;width:460px;max-width:94vw;max-height:90vh;overflow-y:auto;}
+.modal::-webkit-scrollbar{width:3px;}
+.modal h2{font-family:'Clash Display',sans-serif;font-size:26px;font-weight:700;margin-bottom:20px;}
+.modal-actions{display:flex;gap:9px;justify-content:flex-end;margin-top:20px;}
+
+/* ===== TESTS ===== */
+.test-row{display:flex;align-items:center;gap:11px;padding:13px 16px;background:var(--s2);border-radius:13px;border:1px solid var(--border);margin-bottom:8px;}
+.test-date{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--dim2);width:78px;flex-shrink:0;}
+.test-name{flex:1;font-size:14px;font-weight:600;}
+.test-badge{font-size:9px;padding:3px 8px;border-radius:6px;font-family:'JetBrains Mono',monospace;font-weight:700;flex-shrink:0;}
+.badge-mains{background:rgba(77,159,255,0.15);color:var(--blue);}
+.badge-adv{background:rgba(155,109,255,0.15);color:var(--purple);}
+.test-pct{font-family:'Clash Display',sans-serif;font-size:20px;font-weight:700;flex-shrink:0;}
+.sc-g{color:var(--green);}
+.sc-y{color:var(--yellow);}
+.sc-r{color:var(--red);}
+
+/* ===== TOAST ===== */
+.toast{position:fixed;bottom:28px;right:28px;background:var(--s2);border:1px solid var(--border2);border-radius:14px;padding:13px 18px;font-size:14px;z-index:9999;transform:translateY(80px);opacity:0;transition:all 0.3s cubic-bezier(.4,0,.2,1);max-width:320px;box-shadow:0 10px 40px rgba(0,0,0,0.5);}
+.toast.show{transform:translateY(0);opacity:1;}
+
+/* ===== WALLPAPER PICKER ===== */
+.wp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+.wp-item{aspect-ratio:16/9;border-radius:10px;cursor:pointer;border:2px solid transparent;transition:all 0.2s;overflow:hidden;background-size:cover;background-position:center;}
+.wp-item:hover,.wp-item.active{border-color:var(--orange);transform:scale(1.03);}
+
+/* Responsive */
+@media(max-width:900px){:root{--sidebar-w:200px;}html{font-size:14px;}}
+</style>
+</head>
+<body>
+<div id="wallpaper"></div>
+<div class="orbs"><div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div></div>
+
+<!-- FOCUS OVERLAY -->
+<div id="focus-overlay">
+  <button class="fo-exit" onclick="exitFocus()">✕ Exit Focus</button>
+  <div class="fo-subject" id="fo-sub">PHYSICS</div>
+  <div class="fo-time" id="fo-time">25:00</div>
+  <div class="fo-label">FOCUS MODE — LOCK IN</div>
+  <div class="fo-quote" id="fo-quote">IIT BOMBAY OR BUST</div>
+</div>
+
+<!-- AUTH -->
+<div id="auth">
+  <div class="auth-box">
+    <div class="auth-logo">JEE VAULT</div>
+    <div class="auth-tagline">Mains + Advanced 2026</div>
+    <div class="auth-desc">Your entire squad — live timers, real-time chat, leaderboard, dares, and everything you need to crack JEE.</div>
+    <button class="google-btn" onclick="signInGoogle()">
+      <svg width="20" height="20" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+      Continue with Google
+    </button>
+    <div class="auth-grid">
+      <div class="auth-feat"><span class="fe">⚡</span>Live Squad</div>
+      <div class="auth-feat"><span class="fe">💬</span>Discord Chat</div>
+      <div class="auth-feat"><span class="fe">🍅</span>Pomodoro</div>
+      <div class="auth-feat"><span class="fe">🎲</span>Dares</div>
+      <div class="auth-feat"><span class="fe">🏆</span>Leaderboard</div>
+      <div class="auth-feat"><span class="fe">🎵</span>Spotify</div>
+    </div>
+  </div>
+</div>
+
+<!-- LOADING -->
+<div id="loading"><div class="loader-ring"></div><p style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--dim2);">Loading JEE Vault...</p></div>
+
+<!-- APP -->
+<div id="app">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="logo-wrap">
+      <h1>JEE VAULT</h1>
+      <p>2026 BATCH · NISHANTH</p>
+    </div>
+    <div class="user-card" onclick="nav('profile')">
+      <div class="user-card-inner">
+        <div class="user-av" id="sidebar-av">?</div>
+        <div class="user-info">
+          <div class="user-name" id="sidebar-name">Loading...</div>
+          <div class="user-status">
+            <div class="status-dot" id="sidebar-status-dot" style="background:var(--green);box-shadow:0 0 6px var(--green);"></div>
+            <span id="sidebar-status-text" style="color:var(--dim2);font-family:'JetBrains Mono',monospace;font-size:10px;">studying</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-label">Main</div>
+      <button class="nav-btn active" onclick="nav('dashboard')" id="nb-dashboard"><span class="nav-icon">⚡</span>Dashboard</button>
+      <button class="nav-btn" onclick="nav('schedule')" id="nb-schedule"><span class="nav-icon">📅</span>Schedule</button>
+      <button class="nav-btn" onclick="nav('todo')" id="nb-todo"><span class="nav-icon">✅</span>To-Do List</button>
+      <button class="nav-btn" onclick="nav('pomodoro')" id="nb-pomodoro"><span class="nav-icon">🍅</span>Pomodoro</button>
+      <button class="nav-btn" onclick="nav('goals')" id="nb-goals"><span class="nav-icon">🎯</span>Goals & Habits</button>
+      <button class="nav-btn" onclick="nav('streak')" id="nb-streak"><span class="nav-icon">🔥</span>Streaks</button>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-label">Study</div>
+      <button class="nav-btn" onclick="nav('lectures')" id="nb-lectures"><span class="nav-icon">📚</span>Lectures</button>
+      <button class="nav-btn" onclick="nav('tests')" id="nb-tests"><span class="nav-icon">📝</span>Mock Tests</button>
+      <button class="nav-btn" onclick="nav('notes')" id="nb-notes"><span class="nav-icon">📓</span>Notes</button>
+      <button class="nav-btn" onclick="nav('resources')" id="nb-resources"><span class="nav-icon">🔗</span>Resources</button>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-label">Squad</div>
+      <button class="nav-btn" onclick="nav('friends')" id="nb-friends"><span class="nav-icon">👥</span>Squad</button>
+      <button class="nav-btn" onclick="nav('leaderboard')" id="nb-leaderboard"><span class="nav-icon">🏆</span>Leaderboard</button>
+      <button class="nav-btn" onclick="nav('chat')" id="nb-chat"><span class="nav-icon">💬</span>Chat<span class="nav-badge" id="chat-badge" style="display:none">!</span></button>
+      <button class="nav-btn" onclick="nav('study')" id="nb-study"><span class="nav-icon">🧑‍💻</span>Group Study</button>
+      <button class="nav-btn" onclick="nav('dares')" id="nb-dares"><span class="nav-icon">🎲</span>Dares</button>
+    </div>
+    <div class="nav-section">
+      <div class="nav-section-label">Extras</div>
+      <button class="nav-btn" onclick="nav('music')" id="nb-music"><span class="nav-icon">🎵</span>Spotify</button>
+      <button class="nav-btn" onclick="nav('noise')" id="nb-noise"><span class="nav-icon">🌊</span>White Noise</button>
+      <button class="nav-btn" onclick="nav('profile')" id="nb-profile"><span class="nav-icon">👤</span>Profile</button>
+      <button class="nav-btn" onclick="nav('settings')" id="nb-settings"><span class="nav-icon">⚙️</span>Settings</button>
+      <button class="nav-btn" onclick="doSignOut()" style="margin-top:4px;"><span class="nav-icon">🚪</span>Sign Out</button>
+    </div>
+    <div class="cd-widget">
+      <p>🎯 JEE Mains Countdown</p>
+      <div class="cd-nums">
+        <div class="cd-num"><div class="n" id="cd-d">--</div><div class="l">days</div></div>
+        <div class="cd-num"><div class="n" id="cd-h">--</div><div class="l">hrs</div></div>
+        <div class="cd-num"><div class="n" id="cd-m">--</div><div class="l">min</div></div>
+        <div class="cd-num"><div class="n" id="cd-s">--</div><div class="l">sec</div></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main">
+    <div class="topbar">
+      <div class="topbar-l">
+        <span class="topbar-title" id="topbar-title">DASHBOARD</span>
+        <div class="online-pill" id="online-pill" style="display:none;"><div class="dot"></div><span id="online-count">0</span> online</div>
+      </div>
+      <div class="topbar-r">
+        <button class="tb-btn" onclick="cycleMyStatus()" id="status-btn">🟢 Studying</button>
+        <button class="tb-btn" onclick="copyInviteLink()">🔗 Invite</button>
+        <span class="clock" id="clock"></span>
+      </div>
+    </div>
+    <div class="content">
+
+    <!-- DASHBOARD -->
+    <div class="page active" id="page-dashboard">
+      <div class="page-title">Good Grind, <span class="accent" id="dash-name">Warrior</span> ⚡</div>
+      <div class="g4 mb20">
+        <div class="stat o"><div class="stat-n" id="d-tasks">0</div><div class="stat-l">Tasks Done</div></div>
+        <div class="stat b"><div class="stat-n" id="d-lec">0</div><div class="stat-l">Lectures Left</div></div>
+        <div class="stat g"><div class="stat-n" id="d-tests">0</div><div class="stat-l">Tests Logged</div></div>
+        <div class="stat p"><div class="stat-n" id="d-pomos">0</div><div class="stat-l">Pomos Done</div></div>
+      </div>
+      <div class="g2 mb16">
+        <div class="card">
+          <div class="section-label">Subject Progress</div>
+          <div style="display:flex;flex-direction:column;gap:14px;">
+            <div><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;"><span class="chip chip-phy">⚡ Physics</span><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--dim2);" id="pp-phy">0%</span></div><div class="prog-track"><div class="prog-fill" id="pf-phy" style="width:0%;background:var(--blue);"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;"><span class="chip chip-chem">🧪 Chemistry</span><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--dim2);" id="pp-chem">0%</span></div><div class="prog-track"><div class="prog-fill" id="pf-chem" style="width:0%;background:var(--red);"></div></div></div>
+            <div><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px;"><span class="chip chip-math">∑ Math</span><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--dim2);" id="pp-math">0%</span></div><div class="prog-track"><div class="prog-fill" id="pf-math" style="width:0%;background:var(--green);"></div></div></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="section-label">Live Squad 🔥</div>
+          <div id="dash-squad"></div>
+        </div>
+      </div>
+      <div class="g3 mb16">
+        <div class="card card-sm">
+          <div class="section-label">Active Dare</div>
+          <div id="dash-dare-mini"><p style="font-size:13px;color:var(--dim2);">No dare. Go spin! 🎲</p></div>
+        </div>
+        <div class="card card-sm">
+          <div class="section-label">Today's Streak</div>
+          <div id="dash-streak-mini"></div>
+        </div>
+        <div class="card card-sm">
+          <div class="section-label">Group Session</div>
+          <div id="dash-session-mini"><p style="font-size:13px;color:var(--dim2);">No active session</p></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCHEDULE -->
+    <div class="page" id="page-schedule">
+      <div class="page-title">Daily <span class="accent">Schedule</span></div>
+      <div class="card mb16">
+        <div class="section-label">Today's Plan — tap to mark done</div>
+        <div id="slot-list"></div>
+        <div class="divider"></div>
+        <div class="row">
+          <input class="inp" id="sl-time" placeholder="Time e.g. 9:00 AM" style="width:130px;">
+          <input class="inp" id="sl-name" placeholder="Task name" style="flex:1;min-width:130px;">
+          <select class="inp" id="sl-sub" style="width:120px;"><option value="phy">Physics</option><option value="chem">Chemistry</option><option value="math">Math</option><option value="rev">Revision</option><option value="brk">Break</option></select>
+          <button class="btn" onclick="addSlot()">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- TODO -->
+    <div class="page" id="page-todo">
+      <div class="page-title">To-Do <span class="accent">List</span></div>
+      <div class="card mb16">
+        <div class="row mb16">
+          <input class="inp flex1" id="todo-inp" placeholder="Add a task..." onkeydown="if(event.key==='Enter')addTodo()">
+          <select class="inp" id="todo-pri" style="width:110px;"><option value="high">🔴 High</option><option value="med">🟡 Medium</option><option value="low">🟢 Low</option></select>
+          <button class="btn" onclick="addTodo()">+ Add</button>
+        </div>
+        <div id="todo-list"></div>
+      </div>
+    </div>
+
+    <!-- POMODORO -->
+    <div class="page" id="page-pomodoro">
+      <div class="page-title">Pomodoro <span class="accent">Timer</span></div>
+      <div class="g2">
+        <div class="card">
+          <div class="section-label">Focus Session</div>
+          <div class="pomo-container">
+            <div class="pomo-streak" id="pomo-streak"></div>
+            <div class="pomo-ring">
+              <svg width="220" height="220" viewBox="0 0 220 220">
+                <circle class="pbg" cx="110" cy="110" r="100"/>
+                <circle class="pfg" id="pomo-circle" cx="110" cy="110" r="100" style="stroke:var(--orange);stroke-dashoffset:0;"/>
+              </svg>
+              <div class="pomo-inner">
+                <div class="pomo-time" id="pomo-display">25:00</div>
+                <div class="pomo-sublabel" id="pomo-mode-lbl">FOCUS</div>
+              </div>
+            </div>
+            <div class="pomo-presets">
+              <span class="pp on" onclick="setPomo(25,'FOCUS','var(--orange)',this)">25 min</span>
+              <span class="pp" onclick="setPomo(50,'DEEP FOCUS','var(--purple)',this)">50 min</span>
+              <span class="pp" onclick="setPomo(90,'ULTRA','var(--red)',this)">90 min</span>
+              <span class="pp" onclick="setPomo(5,'SHORT BREAK','var(--green)',this)">5 min</span>
+              <span class="pp" onclick="setPomo(15,'LONG BREAK','var(--blue)',this)">15 min</span>
+            </div>
+            <div class="pomo-btns">
+              <button class="btn" id="pomo-btn" onclick="togglePomo()">▶ Start</button>
+              <button class="btn btn-ghost" onclick="resetPomo()">↺ Reset</button>
+              <button class="btn btn-ghost" onclick="enterFocus()" title="Focus Mode">🖥 Focus</button>
+            </div>
+          </div>
+          <div style="text-align:center;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--dim2);">Sessions: <span id="pomo-count" style="color:var(--orange);font-weight:700;">0</span> &nbsp;·&nbsp; Focus time: <span id="pomo-mins" style="color:var(--blue);">0 min</span></div>
+          <div class="divider"></div>
+          <div class="section-label">Session Subject</div>
+          <select class="inp" id="pomo-sub"><option value="phy">Physics</option><option value="chem">Chemistry</option><option value="math">Math</option><option value="rev">Revision</option></select>
+        </div>
+        <div class="card">
+          <div class="section-label">Session Log</div>
+          <div id="pomo-log" style="max-height:400px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GOALS & HABITS -->
+    <div class="page" id="page-goals">
+      <div class="page-title">Goals & <span class="accent">Habits</span></div>
+      <div class="g2">
+        <div class="card mb16">
+          <div class="section-label">Daily Habits</div>
+          <div id="habit-list"></div>
+          <div class="row mt12">
+            <input class="inp flex1" id="habit-inp" placeholder="Add a habit...">
+            <button class="btn" onclick="addHabit()">+ Add</button>
+          </div>
+        </div>
+        <div class="card mb16">
+          <div class="section-label">Goals</div>
+          <div id="goal-list"></div>
+          <div class="row mt12">
+            <input class="inp flex1" id="goal-inp" placeholder="Add a goal...">
+            <input class="inp" id="goal-deadline" type="date" style="width:140px;">
+            <button class="btn" onclick="addGoal()">+ Add</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STREAKS -->
+    <div class="page" id="page-streak">
+      <div class="page-title">Study <span class="accent">Streaks</span></div>
+      <div class="g3 mb16">
+        <div class="stat o"><div class="stat-n" id="streak-current">0</div><div class="stat-l">Current Streak 🔥</div></div>
+        <div class="stat y"><div class="stat-n" id="streak-best">0</div><div class="stat-l">Best Streak</div></div>
+        <div class="stat g"><div class="stat-n" id="streak-total">0</div><div class="stat-l">Total Days Studied</div></div>
+      </div>
+      <div class="card">
+        <div class="section-label">Last 28 Days</div>
+        <div class="streak-grid" id="streak-grid"></div>
+        <div style="display:flex;gap:10px;align-items:center;margin-top:14px;font-size:12px;color:var(--dim2);">
+          <div style="width:14px;height:14px;background:var(--s3);border-radius:3px;"></div> Not studied
+          <div style="width:14px;height:14px;background:var(--green);border-radius:3px;"></div> Studied
+        </div>
+      </div>
+    </div>
+
+    <!-- LECTURES -->
+    <div class="page" id="page-lectures">
+      <div class="page-title">Lecture <span class="accent">Tracker</span></div>
+      <div class="card mb16">
+        <div class="section-label">Add Custom Chapter</div>
+        <div class="row">
+          <select class="inp" id="lec-add-sub" style="width:120px;"><option value="phy">Physics</option><option value="chem">Chemistry</option><option value="math">Math</option></select>
+          <input class="inp flex1" id="lec-add-name" placeholder="Chapter name">
+          <input class="inp" id="lec-add-total" type="number" placeholder="Total lecs" style="width:110px;">
+          <button class="btn" onclick="addChapter()">+ Add</button>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;">
+        <div class="card"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;"><span class="chip chip-phy" style="font-size:13px;padding:6px 14px;">⚡ Physics</span><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--dim2);" id="lec-phy-stat"></span></div><div id="lec-phy"></div></div>
+        <div class="card"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;"><span class="chip chip-chem" style="font-size:13px;padding:6px 14px;">🧪 Chemistry</span><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--dim2);" id="lec-chem-stat"></span></div><div id="lec-chem"></div></div>
+        <div class="card"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;"><span class="chip chip-math" style="font-size:13px;padding:6px 14px;">∑ Mathematics</span><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--dim2);" id="lec-math-stat"></span></div><div id="lec-math"></div></div>
+      </div>
+    </div>
+
+    <!-- TESTS -->
+    <div class="page" id="page-tests">
+      <div class="page-title">Mock Test <span class="accent">Tracker</span></div>
+      <div class="card mb16">
+        <div class="section-label">Log a Test</div>
+        <div class="row">
+          <input class="inp" id="t-date" type="date" style="width:148px;">
+          <input class="inp flex1" id="t-name" placeholder="Test name" style="min-width:130px;">
+          <input class="inp" id="t-score" placeholder="Score" style="width:88px;" type="number">
+          <input class="inp" id="t-max" placeholder="Max" style="width:78px;" type="number">
+          <select class="inp" id="t-type" style="width:118px;"><option value="mains">JEE Mains</option><option value="adv">JEE Advanced</option></select>
+          <button class="btn" onclick="addTest()">+ Log</button>
+        </div>
+      </div>
+      <div class="card"><div class="section-label">Test History</div><div id="test-list"></div></div>
+    </div>
+
+    <!-- NOTES -->
+    <div class="page" id="page-notes">
+      <div class="page-title">Study <span class="accent">Notes</span></div>
+      <div class="notes-tabs">
+        <button class="notes-tab active" onclick="switchNote('phy',this)">⚡ Physics</button>
+        <button class="notes-tab" onclick="switchNote('chem',this)">🧪 Chemistry</button>
+        <button class="notes-tab" onclick="switchNote('math',this)">∑ Math</button>
+        <button class="notes-tab" onclick="switchNote('general',this)">📝 General</button>
+      </div>
+      <textarea class="notes-editor" id="notes-editor" placeholder="Write your notes here... (auto-saved)" oninput="saveNote()"></textarea>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;">
+        <span style="font-size:12px;color:var(--dim2);font-family:'JetBrains Mono',monospace;" id="notes-saved">Auto-saved</span>
+        <button class="btn btn-ghost btn-sm" onclick="copyNotes()">📋 Copy</button>
+      </div>
+    </div>
+
+    <!-- RESOURCES -->
+    <div class="page" id="page-resources">
+      <div class="page-title">Study <span class="accent">Resources</span></div>
+      <div class="card mb16">
+        <div class="section-label">Add Resource</div>
+        <div class="row">
+          <input class="inp flex1" id="r-name" placeholder="Resource name" style="min-width:130px;">
+          <input class="inp flex1" id="r-url" placeholder="URL" style="min-width:130px;">
+          <input class="inp" id="r-emoji" placeholder="Emoji" style="width:70px;">
+          <select class="inp" id="r-cat" style="width:118px;"><option value="video">📹 Video</option><option value="notes">📄 Notes</option><option value="test">📝 Test</option><option value="book">📚 Book</option><option value="tool">🔧 Tool</option></select>
+          <button class="btn" onclick="addResource()">+ Add</button>
+        </div>
+      </div>
+      <div class="res-grid" id="res-grid"></div>
+    </div>
+
+    <!-- FRIENDS -->
+    <div class="page" id="page-friends">
+      <div class="page-title">Study <span class="accent">Squad</span></div>
+      <div style="display:flex;justify-content:flex-end;margin-bottom:16px;gap:9px;">
+        <button class="btn btn-ghost" onclick="copyInviteLink()">🔗 Copy Invite Link</button>
+        <button class="btn" onclick="openOverlay('friend-modal')">+ Add Friend</button>
+      </div>
+      <div id="friends-list"></div>
+    </div>
+
+    <!-- LEADERBOARD -->
+    <div class="page" id="page-leaderboard">
+      <div class="page-title">Squad <span class="accent">Leaderboard</span></div>
+      <div class="row mb16">
+        <select class="inp" id="lb-metric" style="width:180px;" onchange="renderLeaderboard()">
+          <option value="hours">Hours Today</option>
+          <option value="pomos">Pomos Done</option>
+          <option value="lecs">Lectures Done</option>
+          <option value="streak">Streak</option>
+        </select>
+      </div>
+      <div id="lb-list"></div>
+    </div>
+
+    <!-- CHAT (Discord Style) -->
+    <div class="page" id="page-chat">
+      <div class="page-title">Group <span class="accent">Chat</span></div>
+      <div class="discord-layout">
+        <div class="dc-sidebar">
+          <div class="dc-server-name">JEE Vault <span style="font-size:12px;color:var(--dim2);">⚙</span></div>
+          <div class="dc-section">
+            <div class="dc-section-label">Text Channels</div>
+            <div class="dc-channel active" onclick="switchCh('general',this)" id="ch-general"><span class="dc-channel-hash">#</span>general<span class="dc-channel-badge" id="badge-general" style="display:none">●</span></div>
+            <div class="dc-channel" onclick="switchCh('physics',this)" id="ch-physics"><span class="dc-channel-hash">#</span>physics</div>
+            <div class="dc-channel" onclick="switchCh('chemistry',this)" id="ch-chemistry"><span class="dc-channel-hash">#</span>chemistry</div>
+            <div class="dc-channel" onclick="switchCh('maths',this)" id="ch-maths"><span class="dc-channel-hash">#</span>maths</div>
+            <div class="dc-channel" onclick="switchCh('dares',this)" id="ch-dares"><span class="dc-channel-hash">#</span>dares🎲</div>
+            <div class="dc-channel" onclick="switchCh('random',this)" id="ch-random"><span class="dc-channel-hash">#</span>random</div>
+          </div>
+          <div class="dc-online-section">
+            <div class="dc-online-label">Online — <span id="dc-online-count">0</span></div>
+            <div id="dc-online-list"></div>
+          </div>
+        </div>
+        <div class="dc-main">
+          <div class="dc-header">
+            <span class="dc-channel-hash">#</span>
+            <div>
+              <div class="dc-header-name" id="dc-ch-name">general</div>
+            </div>
+            <div class="dc-header-desc" id="dc-ch-desc">General study discussion</div>
+          </div>
+          <div class="dc-msgs" id="dc-msgs"></div>
+          <div class="dc-input-area">
+            <div class="dc-emoji-row">
+              <span class="dc-emoji" onclick="addEmoji('😂')">😂</span>
+              <span class="dc-emoji" onclick="addEmoji('🔥')">🔥</span>
+              <span class="dc-emoji" onclick="addEmoji('💀')">💀</span>
+              <span class="dc-emoji" onclick="addEmoji('🧠')">🧠</span>
+              <span class="dc-emoji" onclick="addEmoji('✅')">✅</span>
+              <span class="dc-emoji" onclick="addEmoji('😭')">😭</span>
+              <span class="dc-emoji" onclick="addEmoji('⚡')">⚡</span>
+              <span class="dc-emoji" onclick="addEmoji('🎯')">🎯</span>
+              <span class="dc-emoji" onclick="addEmoji('🤯')">🤯</span>
+              <span class="dc-emoji" onclick="addEmoji('💪')">💪</span>
+            </div>
+            <div class="dc-input-row">
+              <textarea class="dc-inp" id="dc-inp" placeholder="Message #general..." rows="1" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMsg();}"></textarea>
+              <button class="btn btn-sm" onclick="sendMsg()">Send</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GROUP STUDY -->
+    <div class="page" id="page-study">
+      <div class="page-title">Group <span class="accent">Study</span></div>
+      <div class="card mb16">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;">
+          <div>
+            <div style="font-size:20px;font-weight:700;" id="room-title">No Active Session</div>
+            <div style="font-size:13px;color:var(--dim2);margin-top:4px;font-family:'JetBrains Mono',monospace;" id="room-meta">Start a session below</div>
+          </div>
+          <button class="btn btn-green" id="room-btn" onclick="toggleRoom()">▶ Start</button>
+        </div>
+        <div id="room-users" style="display:flex;gap:14px;flex-wrap:wrap;min-height:80px;align-items:center;"></div>
+      </div>
+      <div class="card mb14">
+        <div class="section-label">Session Setup</div>
+        <div class="row">
+          <input class="inp flex1" id="room-topic-inp" placeholder="Topic e.g. Electrostatics">
+          <select class="inp" id="room-sub" style="width:120px;"><option value="phy">Physics</option><option value="chem">Chemistry</option><option value="math">Math</option><option value="rev">Revision</option></select>
+          <input class="inp" id="room-dur" placeholder="Duration (min)" type="number" style="width:140px;">
+        </div>
+      </div>
+      <div class="card"><div class="section-label">Invite Squad</div><div id="invite-list"></div></div>
+    </div>
+
+    <!-- DARES -->
+    <div class="page" id="page-dares">
+      <div class="page-title">Dare <span class="accent">Mode</span> 🎲</div>
+      <div class="dare-active" id="dare-active-box">
+        <div class="dare-big-emoji" id="da-emoji">🔥</div>
+        <div class="dare-big-text" id="da-text">You got dared!</div>
+        <div class="dare-big-sub" id="da-sub">Complete it!</div>
+        <button class="btn btn-ghost btn-sm mt12" onclick="dismissDare()">✓ Done</button>
+      </div>
+      <div class="g2">
+        <div style="background:linear-gradient(135deg,rgba(255,51,85,0.07),rgba(255,51,85,0.02));border:1px solid rgba(255,51,85,0.18);border-radius:16px;padding:20px;">
+          <div class="section-label" style="color:var(--red);">🎲 Spin a Dare</div>
+          <div class="row mb16">
+            <select class="inp flex1" id="dare-who"><option value="me">For Me</option></select>
+            <button class="spin-btn" id="spin-btn" onclick="spinDare()">🎲 Spin!</button>
+          </div>
+          <div class="section-label" style="color:var(--red);">Dare Pool</div>
+          <div id="dare-pool"></div>
+        </div>
+        <div style="background:linear-gradient(135deg,rgba(255,51,85,0.07),rgba(255,51,85,0.02));border:1px solid rgba(255,51,85,0.18);border-radius:16px;padding:20px;">
+          <div class="section-label" style="color:var(--red);">Add Custom Dare</div>
+          <div style="display:flex;flex-direction:column;gap:9px;">
+            <input class="inp" id="dare-emoji-inp" placeholder="Emoji (e.g. 🤸)">
+            <input class="inp" id="dare-text-inp" placeholder="Dare text">
+            <input class="inp" id="dare-trig-inp" placeholder="Trigger">
+            <button class="btn btn-red" onclick="addDare()">+ Add Dare</button>
+          </div>
+          <div class="divider"></div>
+          <div class="section-label" style="color:var(--red);">History</div>
+          <div id="dare-history"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SPOTIFY -->
+    <div class="page" id="page-music">
+      <div class="page-title">Study <span class="accent">Vibes</span></div>
+      <div class="spotify-wrap">
+        <div class="spot-head"><div class="spot-logo">🎵</div><div><h3>Spotify</h3><p>Open playlists directly in Spotify app</p></div></div>
+        <div class="now-playing" id="now-playing">
+          <div class="np-art" id="np-art">🎵</div>
+          <div class="np-info"><div class="np-title" id="np-title">Pick a playlist</div><div class="np-artist" id="np-artist">or paste your link</div></div>
+          <div class="np-wave"><div class="np-bar" style="height:4px;"></div><div class="np-bar" style="height:8px;"></div><div class="np-bar" style="height:12px;"></div><div class="np-bar" style="height:6px;"></div></div>
+        </div>
+        <div class="spot-link-row"><input class="spot-inp" id="sp-link" placeholder="Paste Spotify link..."><button class="spot-btn" onclick="openSpotify()">Open ↗</button></div>
+        <div class="pl-grid">
+          <div class="pl-card" onclick="setPl(this,'🌙','Lo-fi Focus','Calm beats for deep work','https://open.spotify.com/playlist/37i9dQZF1DX8NTLI2TtZa6')"><div class="pl-emoji">🌙</div><div class="pl-name">Lo-fi Focus</div><div class="pl-desc">Calm beats for deep work</div></div>
+          <div class="pl-card" onclick="setPl(this,'🧠','Deep Focus','Minimal, maximal results','https://open.spotify.com/playlist/37i9dQZF1DWZeKCadgRdKQ')"><div class="pl-emoji">🧠</div><div class="pl-name">Deep Focus</div><div class="pl-desc">Minimal, maximal results</div></div>
+          <div class="pl-card" onclick="setPl(this,'🔥','Mood Booster','Energy when drained','https://open.spotify.com/playlist/37i9dQZF1DX3rxVfibe1L0')"><div class="pl-emoji">🔥</div><div class="pl-name">Mood Booster</div><div class="pl-desc">Energy when drained</div></div>
+          <div class="pl-card" onclick="setPl(this,'🎹','Instrumental','Zero lyrics, max focus','https://open.spotify.com/playlist/37i9dQZF1DWZd79rJ6a7lp')"><div class="pl-emoji">🎹</div><div class="pl-name">Instrumental</div><div class="pl-desc">Zero lyrics, max focus</div></div>
+          <div class="pl-card" onclick="setPl(this,'⚡','Power Hour','High energy sprint','https://open.spotify.com/playlist/37i9dQZF1DX5trt9i14X7j')"><div class="pl-emoji">⚡</div><div class="pl-name">Power Hour</div><div class="pl-desc">High energy sprint</div></div>
+          <div class="pl-card" onclick="setPl(this,'🌿','Chill Study','Relaxed background','https://open.spotify.com/playlist/37i9dQZF1DWXe9gFZP0gtP')"><div class="pl-emoji">🌿</div><div class="pl-name">Chill Study</div><div class="pl-desc">Relaxed background</div></div>
+        </div>
+        <div style="text-align:center;"><a id="sp-main-btn" href="https://open.spotify.com" target="_blank" class="spot-open">🎵 Open Spotify</a></div>
+        <p style="font-size:11px;color:var(--dim2);margin-top:12px;text-align:center;">Needs Spotify app or web player 🎧</p>
+      </div>
+    </div>
+
+    <!-- WHITE NOISE -->
+    <div class="page" id="page-noise">
+      <div class="page-title">White <span class="accent">Noise</span></div>
+      <div class="noise-card mb16">
+        <div class="section-label">Pick a Sound</div>
+        <div class="noise-btns">
+          <div class="noise-btn" id="noise-rain" onclick="toggleNoise('rain')"><div>🌧️</div><div class="noise-label">Rain</div></div>
+          <div class="noise-btn" id="noise-forest" onclick="toggleNoise('forest')"><div>🌲</div><div class="noise-label">Forest</div></div>
+          <div class="noise-btn" id="noise-ocean" onclick="toggleNoise('ocean')"><div>🌊</div><div class="noise-label">Ocean</div></div>
+          <div class="noise-btn" id="noise-fire" onclick="toggleNoise('fire')"><div>🔥</div><div class="noise-label">Fire</div></div>
+          <div class="noise-btn" id="noise-cafe" onclick="toggleNoise('cafe')"><div>☕</div><div class="noise-label">Cafe</div></div>
+          <div class="noise-btn" id="noise-wind" onclick="toggleNoise('wind')"><div>🍃</div><div class="noise-label">Wind</div></div>
+          <div class="noise-btn" id="noise-thunder" onclick="toggleNoise('thunder')"><div>⚡</div><div class="noise-label">Thunder</div></div>
+          <div class="noise-btn" id="noise-white" onclick="toggleNoise('white')"><div>📻</div><div class="noise-label">White</div></div>
+        </div>
+        <div class="section-label">Volume</div>
+        <div class="vol-row">
+          <span style="font-size:16px;">🔈</span>
+          <input type="range" class="vol-slider" id="noise-vol" min="0" max="1" step="0.05" value="0.5" oninput="setNoiseVol(this.value)">
+          <span style="font-size:16px;">🔊</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="section-label">Study Alarms & Reminders</div>
+        <div class="row mb12">
+          <input class="inp" id="alarm-time" type="time" style="width:130px;">
+          <input class="inp flex1" id="alarm-label" placeholder="Reminder label e.g. Start Physics">
+          <button class="btn" onclick="addAlarm()">+ Set</button>
+        </div>
+        <div id="alarm-list"></div>
+      </div>
+    </div>
+
+    <!-- PROFILE -->
+    <div class="page" id="page-profile">
+      <div class="page-title">Your <span class="accent">Profile</span></div>
+      <div class="card">
+        <div class="profile-banner" id="profile-banner" style="background:linear-gradient(135deg,var(--orange),var(--purple));"></div>
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;padding:0 22px 16px;margin-top:-30px;">
+          <div class="profile-av-wrap">
+            <div class="profile-av-big" id="profile-av-big">😎</div>
+          </div>
+          <div style="padding-bottom:4px;">
+            <button class="btn btn-ghost btn-sm" onclick="openOverlay('profile-edit-modal')">✏️ Edit Profile</button>
+          </div>
+        </div>
+        <div style="padding:0 22px 22px;">
+          <div class="profile-name" id="profile-name-disp">Your Name</div>
+          <div class="profile-bio" id="profile-bio-disp">Add a bio...</div>
+          <div class="profile-college" id="profile-college-disp">🎯 Target: IIT Bombay</div>
+          <div class="divider"></div>
+          <div class="g3">
+            <div class="stat b card-sm"><div class="stat-n" id="prof-lecs">0</div><div class="stat-l">Lectures Done</div></div>
+            <div class="stat g card-sm"><div class="stat-n" id="prof-pomos">0</div><div class="stat-l">Pomos Total</div></div>
+            <div class="stat o card-sm"><div class="stat-n" id="prof-tests">0</div><div class="stat-l">Tests Done</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SETTINGS -->
+    <div class="page" id="page-settings">
+      <div class="page-title">App <span class="accent">Settings</span></div>
+      <div class="card mb16">
+        <div class="section-label">Wallpaper</div>
+        <div class="wp-grid" id="wp-grid"></div>
+        <div class="row mt12">
+          <input class="inp flex1" id="wp-url" placeholder="Or paste image URL...">
+          <button class="btn btn-ghost" onclick="setCustomWP()">Set</button>
+          <button class="btn btn-ghost" onclick="clearWP()">Clear</button>
+        </div>
+      </div>
+      <div class="card mb16">
+        <div class="section-label">Exam Dates</div>
+        <div class="row">
+          <label style="font-size:13px;color:var(--dim2);width:140px;">JEE Mains Date:</label>
+          <input class="inp flex1" id="mains-date" type="date" onchange="saveExamDate('mains',this.value)">
+        </div>
+        <div class="row mt12">
+          <label style="font-size:13px;color:var(--dim2);width:140px;">JEE Advanced Date:</label>
+          <input class="inp flex1" id="adv-date" type="date" onchange="saveExamDate('adv',this.value)">
+        </div>
+      </div>
+      <div class="card">
+        <div class="section-label">Status</div>
+        <div class="row">
+          <select class="inp flex1" id="status-select" onchange="changeStatus(this.value)">
+            <option value="studying">🟢 Studying</option>
+            <option value="away">🟡 Away</option>
+            <option value="offline">⚪ Offline</option>
+          </select>
+          <input class="inp flex1" id="topic-inp" placeholder="Current topic..." onchange="saveTopic(this.value)">
+          <button class="btn btn-ghost" onclick="saveTopic(document.getElementById('topic-inp').value)">Save</button>
+        </div>
+      </div>
+    </div>
+
+    </div><!-- /content -->
+  </div><!-- /main -->
+</div><!-- /app -->
+
+<!-- MODALS -->
+<div class="overlay" id="friend-modal">
+  <div class="modal">
+    <h2>➕ Add Friend</h2>
+    <div class="field"><span class="field-label">Name</span><input class="inp" id="f-name" placeholder="Friend's name"></div>
+    <div class="field"><span class="field-label">Hours Today</span><input class="inp" id="f-hours" type="number" placeholder="e.g. 6"></div>
+    <div class="field"><span class="field-label">Lectures Done</span><input class="inp" id="f-lecs" type="number" placeholder="e.g. 120"></div>
+    <div class="field"><span class="field-label">Pomos Done</span><input class="inp" id="f-pomos" type="number" placeholder="e.g. 8"></div>
+    <div class="field"><span class="field-label">Status</span><select class="inp" id="f-status"><option value="studying">🟢 Studying</option><option value="away">🟡 Away</option><option value="offline">⚪ Offline</option></select></div>
+    <div class="field"><span class="field-label">Current Topic</span><input class="inp" id="f-topic" placeholder="e.g. Electrostatics"></div>
+    <div class="modal-actions"><button class="btn btn-ghost" onclick="closeOverlay('friend-modal')">Cancel</button><button class="btn" onclick="addFriend()">Add to Squad</button></div>
+  </div>
+</div>
+
+<div class="overlay" id="profile-edit-modal">
+  <div class="modal">
+    <h2>✏️ Edit Profile</h2>
+    <div class="field"><span class="field-label">Display Name</span><input class="inp" id="pe-name" placeholder="Your name"></div>
+    <div class="field"><span class="field-label">Bio</span><input class="inp" id="pe-bio" placeholder="Short bio..."></div>
+    <div class="field"><span class="field-label">Target College</span><input class="inp" id="pe-college" placeholder="e.g. IIT Bombay CSE"></div>
+    <div class="field"><span class="field-label">Avatar Emoji</span>
+      <div class="emoji-picker" id="emoji-picker"></div>
+    </div>
+    <div class="modal-actions"><button class="btn btn-ghost" onclick="closeOverlay('profile-edit-modal')">Cancel</button><button class="btn" onclick="saveProfile()">Save</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut as fbSignOut } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { getDatabase, ref, set, get, push, onValue, serverTimestamp, onDisconnect, remove } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+const FC = {
+  apiKey:"AIzaSyCMTcuQCzTc6mtXA7euyLAsF7bGmm4KbTM",
+  authDomain:"jee-vault-59f5a.firebaseapp.com",
+  databaseURL:"https://jee-vault-59f5a-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId:"jee-vault-59f5a",
+  storageBucket:"jee-vault-59f5a.firebasestorage.app",
+  messagingSenderId:"315334952704",
+  appId:"1:315334952704:web:c94205557ab4aa334195e5"
+};
+
+const app=initializeApp(FC);
+const auth=getAuth(app);
+const db=getDatabase(app);
+
+let ME=null,D={};
+const SUB_C={phy:'var(--blue)',chem:'var(--red)',math:'var(--green)',rev:'var(--yellow)',brk:'var(--dim2)'};
+const SUB_N={phy:'Physics',chem:'Chemistry',math:'Mathematics',rev:'Revision',brk:'Break'};
+const STATUS_INFO={studying:{c:'var(--green)',g:'var(--green)',l:'Studying'},away:{c:'var(--yellow)',g:'var(--yellow)',l:'Away'},offline:{c:'var(--dim2)',g:'none',l:'Offline'}};
+const AVATARS=['😎','🧑‍💻','👩‍💻','🧑‍🔬','👨‍🎓','👩‍🎓','🧠','⚡','🔥','🚀','💎','🦁','🐯','🦊','🐺'];
+const COLORS=['#4d9fff','#ff3355','#00e887','#ffd060','#9b6dff','#ff6b2b','#00d4ff','#ff6de0'];
+const CH_DESC={general:'General study discussion',physics:'Physics doubts & help',chemistry:'Chemistry doubts & help',maths:'Maths help',dares:'Dare announcements 🎲',random:'Off-topic chat'};
+
+// ===== AUTH =====
+window.signInGoogle=async()=>{
+  try{await signInWithPopup(auth,new GoogleAuthProvider());}
+  catch(e){showToast('Sign in failed. Try again!');}
+};
+window.doSignOut=async()=>{
+  if(ME)await set(ref(db,`presence/${ME.uid}`),null);
+  await fbSignOut(auth);location.reload();
+};
+
+onAuthStateChanged(auth,async user=>{
+  if(user){
+    ME=user;
+    document.getElementById('auth').style.display='none';
+    document.getElementById('loading').style.display='flex';
+    await initUser(user);
+    document.getElementById('loading').style.display='none';
+    document.getElementById('app').style.display='block';
+    setupPresence();listenAll();renderAll();
+    showToast(`Welcome back, ${user.displayName.split(' ')[0]}! ⚡`);
+  } else {
+    document.getElementById('auth').style.display='flex';
+    document.getElementById('app').style.display='none';
+  }
+});
+
+async function initUser(u){
+  const snap=await get(ref(db,`users/${u.uid}`));
+  if(!snap.exists()){
+    D={name:u.displayName,photo:u.photoURL||'',emoji:'😎',bio:'JEE 2026 Aspirant',targetCollege:'IIT Bombay',status:'studying',topic:'',hoursToday:0,pomosToday:0,pomosTotal:0,studySecondsToday:0,schedule:defSchedule(),lectures:defLectures(),tests:[],dares:defDares(),dareHistory:[],activeDare:null,resources:defResources(),friends:[],invites:{},todos:[],habits:defHabits(),goals:[],notes:{phy:'',chem:'',math:'',general:''},alarms:[],streakDays:{},wallpaper:'',targetCollege:'IIT Bombay'};
+    await set(ref(db,`users/${u.uid}`),D);
+  } else {
+    D=snap.val();
+    D.lectures=D.lectures||defLectures();D.schedule=D.schedule||defSchedule();
+    D.dares=D.dares||defDares();D.resources=D.resources||defResources();
+    D.tests=D.tests||[];D.friends=D.friends||[];D.todos=D.todos||[];
+    D.habits=D.habits||defHabits();D.goals=D.goals||[];D.notes=D.notes||{phy:'',chem:'',math:'',general:''};
+    D.alarms=D.alarms||[];D.streakDays=D.streakDays||{};
+  }
+  updateSidebarUser(u);applyWallpaper(D.wallpaper||'');
+  // Mark today as studied
+  const today=new Date().toISOString().split('T')[0];
+  if(!D.streakDays[today]){D.streakDays[today]=true;save('streakDays',D.streakDays);}
+}
+
+function updateSidebarUser(u){
+  document.getElementById('sidebar-name').textContent=(D.name||u.displayName).split(' ')[0];
+  document.getElementById('dash-name').textContent=(D.name||u.displayName).split(' ')[0];
+  const av=document.getElementById('sidebar-av');
+  av.innerHTML=u.photoURL?`<img src="${u.photoURL}" alt="">`:(D.emoji||'😎');
+  const info=STATUS_INFO[D.status||'studying'];
+  document.getElementById('sidebar-status-dot').style.background=info.c;
+  document.getElementById('sidebar-status-dot').style.boxShadow=`0 0 6px ${info.c}`;
+  document.getElementById('sidebar-status-text').textContent=info.l.toLowerCase();
+  document.getElementById('status-btn').textContent=(D.status==='studying'?'🟢':D.status==='away'?'🟡':'⚪')+' '+info.l;
+}
+
+async function save(path,data){if(!ME)return;await set(ref(db,`users/${ME.uid}/${path}`),data);}
+
+// ===== PRESENCE =====
+let onlineUsers={};
+let studyTimers={};
+
+function setupPresence(){
+  const pr=ref(db,`presence/${ME.uid}`);
+  const data={uid:ME.uid,name:(D.name||ME.displayName).split(' ')[0],photo:ME.photoURL||'',emoji:D.emoji||'😎',status:D.status||'studying',topic:D.topic||'',studyStart:D.status==='studying'?Date.now():null,ts:serverTimestamp()};
+  set(pr,data);onDisconnect(pr).remove();
+  setInterval(()=>{set(pr,{...data,ts:serverTimestamp()});},20000);
+}
+
+function listenAll(){
+  onValue(ref(db,'presence'),snap=>{onlineUsers=snap.val()||{};renderOnline();renderDashSquad();renderLeaderboard();});
+  onValue(ref(db,'chat'),snap=>{renderChatFromDB(snap.val()||{});});
+  onValue(ref(db,'room'),snap=>{renderRoomFromDB(snap.val());});
+  onValue(ref(db,`users/${ME.uid}`),snap=>{if(snap.exists()){D=snap.val();D.lectures=D.lectures||defLectures();D.schedule=D.schedule||defSchedule();D.dares=D.dares||defDares();D.resources=D.resources||defResources();D.tests=D.tests||[];D.friends=D.friends||[];D.todos=D.todos||[];D.habits=D.habits||defHabits();D.goals=D.goals||[];D.notes=D.notes||{};D.alarms=D.alarms||[];D.streakDays=D.streakDays||{};renderAll();}});
+  // Study timer ticker
+  setInterval(()=>{renderDashSquad();},1000);
+}
+
+// ===== ONLINE =====
+function renderOnline(){
+  const count=Object.keys(onlineUsers).length;
+  const pill=document.getElementById('online-pill');
+  if(count>0){pill.style.display='flex';document.getElementById('online-count').textContent=count;}
+  const dcList=document.getElementById('dc-online-list');
+  const countEl=document.getElementById('dc-online-count');
+  if(countEl)countEl.textContent=count;
+  if(dcList){dcList.innerHTML=Object.values(onlineUsers).map(u=>`
+    <div class="dc-online-user">
+      <div class="dc-online-av">${u.photo?`<img src="${u.photo}" alt="">`:u.emoji||'👤'}</div>
+      <div class="dc-online-name">${u.name}</div>
+      <div style="margin-left:auto;width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 5px var(--green);"></div>
+    </div>
+  `).join('');}
+}
+
+// ===== NAV =====
+window.nav=page=>{
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  const nb=document.getElementById('nb-'+page);if(nb)nb.classList.add('active');
+  document.getElementById('topbar-title').textContent=page.toUpperCase().replace('-',' ');
+  if(page==='chat'){document.getElementById('chat-badge').style.display='none';}
+  if(page==='profile')renderProfile();
+  if(page==='leaderboard')renderLeaderboard();
+  if(page==='streak')renderStreak();
+};
+
+// ===== CLOCK & COUNTDOWN =====
+function updateClock(){document.getElementById('clock').textContent=new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit'});}
+setInterval(updateClock,1000);updateClock();
+
+let MAINS_DATE=new Date('2026-01-22T09:00:00');
+function updateCD(){
+  const d=MAINS_DATE-new Date();
+  if(d<=0)return;
+  const dd=Math.floor(d/864e5),h=Math.floor((d%864e5)/36e5),m=Math.floor((d%36e5)/6e4),s=Math.floor((d%6e4)/1e3);
+  ['d','h','m','s'].forEach((k,i)=>{const el=document.getElementById('cd-'+k);if(el)el.textContent=String([dd,h,m,s][i]).padStart(2,'0');});
+}
+setInterval(updateCD,1000);updateCD();
+
+window.saveExamDate=(type,val)=>{if(type==='mains'&&val){MAINS_DATE=new Date(val+'T09:00:00');save('mainsDate',val);}showToast('📅 Exam date saved!');};
+
+// ===== STATUS =====
+const statusCycle=['studying','away','offline'];
+window.cycleMyStatus=()=>{
+  const i=statusCycle.indexOf(D.status||'studying');
+  D.status=statusCycle[(i+1)%3];
+  save('status',D.status);
+  if(ME)set(ref(db,`presence/${ME.uid}/status`),D.status);
+  updateSidebarUser(ME);
+};
+window.changeStatus=v=>{D.status=v;save('status',v);if(ME)set(ref(db,`presence/${ME.uid}/status`),v);updateSidebarUser(ME);};
+window.saveTopic=v=>{D.topic=v;save('topic',v);if(ME)set(ref(db,`presence/${ME.uid}/topic`),v);showToast('Topic updated!');};
+
+// ===== INVITE LINK =====
+window.copyInviteLink=()=>{
+  const link=window.location.href;
+  navigator.clipboard.writeText(link).then(()=>showToast('🔗 Link copied! Share with friends'));
+};
+
+// ===== SCHEDULE =====
+function defSchedule(){return[{id:1,time:'6:00 AM',name:'Morning Revision',sub:'rev',done:false},{id:2,time:'7:00 AM',name:'Kinematics',sub:'phy',done:false},{id:3,time:'9:00 AM',name:'Organic Chemistry',sub:'chem',done:false},{id:4,time:'11:00 AM',name:'Calculus',sub:'math',done:false},{id:5,time:'1:00 PM',name:'Lunch Break',sub:'brk',done:false},{id:6,time:'2:00 PM',name:'Thermodynamics',sub:'phy',done:false},{id:7,time:'4:00 PM',name:'Inorganic Chem',sub:'chem',done:false},{id:8,time:'6:00 PM',name:'Coordinate Geometry',sub:'math',done:false},{id:9,time:'8:00 PM',name:'Mock Test Review',sub:'rev',done:false}];}
+function renderSchedule(){
+  const el=document.getElementById('slot-list');if(!el||!D.schedule)return;
+  el.innerHTML=D.schedule.map((s,i)=>`
+    <div class="slot${s.done?' done':''}" onclick="toggleSlot(${i})">
+      <div class="slot-bar" style="background:${SUB_C[s.sub]||'var(--dim)'}"></div>
+      <span class="slot-time">${s.time}</span>
+      <div class="slot-info"><div class="slot-name">${s.name}</div><div class="slot-tag">${SUB_N[s.sub]||s.sub}</div></div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <div class="slot-chk">${s.done?'✓':''}</div>
+        <button class="btn btn-ghost btn-xs" onclick="event.stopPropagation();deleteSlot(${i})">✕</button>
+      </div>
+    </div>
+  `).join('');
+}
+window.toggleSlot=i=>{if(!D.schedule)return;D.schedule[i].done=!D.schedule[i].done;save('schedule',D.schedule);renderSchedule();updateDash();};
+window.deleteSlot=i=>{D.schedule.splice(i,1);save('schedule',D.schedule);renderSchedule();};
+window.addSlot=()=>{const t=document.getElementById('sl-time').value.trim(),n=document.getElementById('sl-name').value.trim(),s=document.getElementById('sl-sub').value;if(!t||!n)return;if(!D.schedule)D.schedule=[];D.schedule.push({id:Date.now(),time:t,name:n,sub:s,done:false});save('schedule',D.schedule);document.getElementById('sl-time').value='';document.getElementById('sl-name').value='';renderSchedule();updateDash();};
+
+// ===== TODO =====
+function renderTodos(){
+  const el=document.getElementById('todo-list');if(!el)return;
+  const todos=D.todos||[];
+  el.innerHTML=todos.map((t,i)=>`
+    <div class="todo-item${t.done?' done-item':''}">
+      <div class="todo-check${t.done?' done':''}" onclick="toggleTodo(${i})">${t.done?'✓':''}</div>
+      <span class="todo-text">${t.text}</span>
+      <span class="todo-priority pri-${t.priority||'med'}">${t.priority||'med'}</span>
+      <button class="btn btn-ghost btn-xs" onclick="deleteTodo(${i})">✕</button>
+    </div>
+  `).join('')||'<p style="color:var(--dim2);font-size:13px;">No tasks! Add some above.</p>';
+}
+window.addTodo=()=>{const t=document.getElementById('todo-inp').value.trim(),p=document.getElementById('todo-pri').value;if(!t)return;if(!D.todos)D.todos=[];D.todos.push({text:t,priority:p,done:false,id:Date.now()});save('todos',D.todos);document.getElementById('todo-inp').value='';renderTodos();};
+window.toggleTodo=i=>{D.todos[i].done=!D.todos[i].done;save('todos',D.todos);renderTodos();};
+window.deleteTodo=i=>{D.todos.splice(i,1);save('todos',D.todos);renderTodos();};
+
+// ===== POMODORO =====
+let pomoInt=null,pomoSecs=25*60,pomoTotal=25*60,pomoRun=false,pomoColor='var(--orange)',pomoMins=0;
+const CIRC=2*Math.PI*100;
+function updatePomoDisplay(){
+  const m=Math.floor(pomoSecs/60),s=pomoSecs%60;
+  const disp=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  document.getElementById('pomo-display').textContent=disp;
+  const frac=pomoSecs/pomoTotal;
+  const pc=document.getElementById('pomo-circle');
+  if(pc){pc.style.strokeDashoffset=CIRC*(1-frac);pc.style.stroke=pomoColor;}
+  document.getElementById('fo-time').textContent=disp;
+  renderPomoStreak();
+}
+function renderPomoStreak(){
+  const el=document.getElementById('pomo-streak');if(!el)return;
+  const c=D.pomosToday||0;
+  el.innerHTML=Array.from({length:8},(_,i)=>`<div class="ps-dot${i<c?' done':''}"></div>`).join('');
+}
+window.setPomo=(min,label,color,el)=>{clearInterval(pomoInt);pomoRun=false;document.getElementById('pomo-btn').textContent='▶ Start';pomoSecs=min*60;pomoTotal=min*60;pomoColor=color;document.getElementById('pomo-mode-lbl').textContent=label;document.querySelectorAll('.pp').forEach(e=>e.classList.remove('on'));el.classList.add('on');updatePomoDisplay();};
+window.togglePomo=()=>{
+  if(pomoRun){clearInterval(pomoInt);pomoRun=false;document.getElementById('pomo-btn').textContent='▶ Start';}
+  else{pomoRun=true;document.getElementById('pomo-btn').textContent='⏸ Pause';
+    pomoInt=setInterval(()=>{
+      pomoSecs--;updatePomoDisplay();
+      if(pomoSecs<=0){
+        clearInterval(pomoInt);pomoRun=false;document.getElementById('pomo-btn').textContent='▶ Start';
+        D.pomosToday=(D.pomosToday||0)+1;D.pomosTotal=(D.pomosTotal||0)+1;
+        const mins=Math.round(pomoTotal/60);pomoMins+=mins;
+        document.getElementById('pomo-mins').textContent=pomoMins+' min';
+        save('pomosToday',D.pomosToday);save('pomosTotal',D.pomosTotal);
+        if(ME){set(ref(db,`presence/${ME.uid}/pomosToday`),D.pomosToday);}
+        const sub=document.getElementById('pomo-sub').value;
+        const logEl=document.getElementById('pomo-log');
+        if(logEl){const d=document.createElement('div');d.style.cssText='display:flex;justify-content:space-between;align-items:center;padding:9px 12px;background:var(--s2);border-radius:9px;font-size:13px;';d.innerHTML=`<span>${SUB_N[sub]} — ${mins} min</span><span style="font-family:\'JetBrains Mono\',monospace;font-size:11px;color:var(--green);">${new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})}</span>`;logEl.prepend(d);}
+        playAlarmSound();updateDash();showToast('🍅 Pomodoro done! Great work! 💪');
+        pomoSecs=pomoTotal;updatePomoDisplay();
+      }
+    },1000);
+  }
+};
+window.resetPomo=()=>{clearInterval(pomoInt);pomoRun=false;document.getElementById('pomo-btn').textContent='▶ Start';pomoSecs=pomoTotal;updatePomoDisplay();};
+window.enterFocus=()=>{document.getElementById('focus-overlay').classList.add('on');document.getElementById('fo-sub').textContent=(SUB_N[document.getElementById('pomo-sub').value]||'STUDY').toUpperCase();const q=['IIT BOMBAY OR BUST','GRIND NOW, FLEX LATER','MEHNAT KA FAL MEETHA HOTA HAI','YOUR FUTURE SELF IS WATCHING','LOCK IN'];document.getElementById('fo-quote').textContent=q[Math.floor(Math.random()*q.length)];};
+window.exitFocus=()=>{document.getElementById('focus-overlay').classList.remove('on');};
+updatePomoDisplay();
+
+// ===== SOUND =====
+function playAlarmSound(){
+  try{const a=new AudioContext();
+    [0,0.15,0.3].forEach(t=>{const o=a.createOscillator();const g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=880;g.gain.setValueAtTime(0.4,a.currentTime+t);g.gain.exponentialRampToValueAtTime(0.01,a.currentTime+t+0.8);o.start(a.currentTime+t);o.stop(a.currentTime+t+0.8);});
+  }catch(e){}
+}
+function playHornSound(){
+  try{const a=new AudioContext();const o=a.createOscillator();const g=a.createGain();o.connect(g);g.connect(a.destination);o.type='sawtooth';o.frequency.setValueAtTime(200,a.currentTime);o.frequency.exponentialRampToValueAtTime(600,a.currentTime+0.5);g.gain.setValueAtTime(0.5,a.currentTime);g.gain.exponentialRampToValueAtTime(0.01,a.currentTime+1.5);o.start(a.currentTime);o.stop(a.currentTime+1.5);}catch(e){}
+}
+
+// ===== LECTURES =====
+function defLectures(){return{phy:[{name:'Kinematics',done:12,total:18,pw:'https://www.youtube.com/playlist?list=PLF_7kfnwLFCFl98k5-bMGlgBhcMnlEJTm'},{name:'Laws of Motion',done:8,total:14,pw:'https://www.youtube.com/playlist?list=PLF_7kfnwLFCFl98k5-bMGlgBhcMnlEJTm'},{name:'Work Energy Power',done:5,total:12,pw:'https://www.youtube.com/playlist?list=PLF_7kfnwLFCFl98k5-bMGlgBhcMnlEJTm'},{name:'Rotational Motion',done:2,total:16,pw:'https://www.youtube.com/playlist?list=PLF_7kfnwLFCFl98k5-bMGlgBhcMnlEJTm'},{name:'Gravitation',done:0,total:10,pw:'https://www.youtube.com/playlist?list=PLF_7kfnwLFCFl98k5-bMGlgBhcMnlEJTm'},{name:'Electrostatics',done:10,total:20,pw:'https://www.youtube.com/playlist?list=PLF_7kfnwLFCFl98k5-bMGlgBhcMnlEJTm'},{name:'Current Electricity',done:6,total:18,pw:'https://www.youtube.com/playlist?list=PLF_7kfnwLFCFl98k5-bMGlgBhcMnlEJTm'},{name:'Magnetism',done:0,total:16,pw:'https://www.youtube.com/playlist?list=PLF_7kfnwLFCFl98k5-bMGlgBhcMnlEJTm'},{name:'Waves & Sound',done:8,total:12,pw:'https://www.youtube.com/playlist?list=PLF_7kfnwLFCFl98k5-bMGlgBhcMnlEJTm'},{name:'Optics',done:4,total:14,pw:'https://www.youtube.com/playlist?list=PLF_7kfnwLFCFl98k5-bMGlgBhcMnlEJTm'},{name:'Modern Physics',done:0,total:16,pw:'https://www.youtube.com/playlist?list=PLF_7kfnwLFCFl98k5-bMGlgBhcMnlEJTm'},{name:'Thermodynamics',done:7,total:14,pw:'https://www.youtube.com/playlist?list=PLF_7kfnwLFCFl98k5-bMGlgBhcMnlEJTm'}],chem:[{name:'Mole Concept',done:14,total:16,pw:'https://www.youtube.com/playlist?list=PLF_7kfnwLFCFILOh0ZjDEqFKBFEbFg_-E'},{name:'Atomic Structure',done:8,total:12,pw:'https://www.youtube.com/playlist?list=PLF_7kfnwLFCFILOh0ZjDEqFKBFEbFg_-E'},{name:'Chemical Bonding',done:6,total:14,pw:'https://www.youtube.com/playlist?list=PLF_7kfnwLFCFILOh0ZjDEqFKBFEbFg_-E'},{name:'Thermodynamics',done:4,total:12,pw:'https://www.youtube.com/playlist?list=PLF_7kfnwLFCFILOh0ZjDEqFKBFEbFg_-E'},{name:'Equilibrium',done:2,total:14,pw:'https://www.youtube.com/playlist?list=PLF_7kfnwLFCFILOh0ZjDEqFKBFEbFg_-E'},{name:'Electrochemistry',done:0,total:12,pw:'https://www.youtube.com/playlist?list=PLF_7kfnwLFCFILOh0ZjDEqFKBFEbFg_-E'},{name:'Organic: GOC',done:10,total:18,pw:'https://www.youtube.com/playlist?list=PLF_7kfnwLFCFILOh0ZjDEqFKBFEbFg_-E'},{name:'Hydrocarbons',done:6,total:14,pw:'https://www.youtube.com/playlist?list=PLF_7kfnwLFCFILOh0ZjDEqFKBFEbFg_-E'},{name:'Organic Reactions',done:3,total:20,pw:'https://www.youtube.com/playlist?list=PLF_7kfnwLFCFILOh0ZjDEqFKBFEbFg_-E'},{name:'S/P Block',done:5,total:16,pw:'https://www.youtube.com/playlist?list=PLF_7kfnwLFCFILOh0ZjDEqFKBFEbFg_-E'},{name:'D/F Block',done:0,total:10,pw:'https://www.youtube.com/playlist?list=PLF_7kfnwLFCFILOh0ZjDEqFKBFEbFg_-E'}],math:[{name:'Sets & Relations',done:10,total:10,pw:'https://www.youtube.com/playlist?list=PLF_7kfnwLFCEa92I3LCt-oZFRuFrG4Xim'},{name:'Complex Numbers',done:8,total:14,pw:'https://www.youtube.com/playlist?list=PLF_7kfnwLFCEa92I3LCt-oZFRuFrG4Xim'},{name:'Quadratic Equations',done:10,total:12,pw:'https://www.youtube.com/playlist?list=PLF_7kfnwLFCEa92I3LCt-oZFRuFrG4Xim'},{name:'Sequences & Series',done:6,total:14,pw:'https://www.youtube.com/playlist?list=PLF_7kfnwLFCEa92I3LCt-oZFRuFrG4Xim'},{name:'P&C',done:4,total:12,pw:'https://www.youtube.com/playlist?list=PLF_7kfnwLFCEa92I3LCt-oZFRuFrG4Xim'},{name:'Binomial Theorem',done:8,total:10,pw:'https://www.youtube.com/playlist?list=PLF_7kfnwLFCEa92I3LCt-oZFRuFrG4Xim'},{name:'Trigonometry',done:12,total:16,pw:'https://www.youtube.com/playlist?list=PLF_7kfnwLFCEa92I3LCt-oZFRuFrG4Xim'},{name:'Coordinate Geometry',done:10,total:20,pw:'https://www.youtube.com/playlist?list=PLF_7kfnwLFCEa92I3LCt-oZFRuFrG4Xim'},{name:'Limits',done:6,total:14,pw:'https://www.youtube.com/playlist?list=PLF_7kfnwLFCEa92I3LCt-oZFRuFrG4Xim'},{name:'Differentiation',done:8,total:16,pw:'https://www.youtube.com/playlist?list=PLF_7kfnwLFCEa92I3LCt-oZFRuFrG4Xim'},{name:'Integration',done:4,total:20,pw:'https://www.youtube.com/playlist?list=PLF_7kfnwLFCEa92I3LCt-oZFRuFrG4Xim'},{name:'Differential Equations',done:0,total:10,pw:'https://www.youtube.com/playlist?list=PLF_7kfnwLFCEa92I3LCt-oZFRuFrG4Xim'},{name:'Vectors & 3D',done:2,total:14,pw:'https://www.youtube.com/playlist?list=PLF_7kfnwLFCEa92I3LCt-oZFRuFrG4Xim'},{name:'Probability',done:6,total:12,pw:'https://www.youtube.com/playlist?list=PLF_7kfnwLFCEa92I3LCt-oZFRuFrG4Xim'}]};}
+
+function lecPct(sub){const c=D.lectures[sub];const d=c.reduce((a,x)=>a+x.done,0),t=c.reduce((a,x)=>a+x.total,0);return t>0?Math.round(d/t*100):0;}
+function lecLeft(sub){return D.lectures[sub].reduce((a,x)=>a+Math.max(0,x.total-x.done),0);}
+function totalLecLeft(){return['phy','chem','math'].reduce((a,s)=>a+lecLeft(s),0);}
+function totalLecDone(){return['phy','chem','math'].reduce((a,s)=>a+D.lectures[s].reduce((b,x)=>b+x.done,0),0);}
+
+function renderLectures(sub){
+  const el=document.getElementById('lec-'+sub);const st=document.getElementById('lec-'+sub+'-stat');
+  if(!el||!D.lectures)return;
+  const done=D.lectures[sub].reduce((a,x)=>a+x.done,0),total=D.lectures[sub].reduce((a,x)=>a+x.total,0);
+  if(st)st.textContent=`${done}/${total} — ${total-done} left`;
+  el.innerHTML=D.lectures[sub].map((c,i)=>`
+    <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--s2);border-radius:11px;border:1px solid var(--border);margin-bottom:6px;transition:all 0.2s;" onmouseover="this.style.borderColor='var(--border2)'" onmouseout="this.style.borderColor='var(--border)'">
+      <div style="flex:1;font-size:13px;font-weight:500;">${c.name}</div>
+      <span style="font-size:9px;padding:2px 7px;background:rgba(255,107,43,0.12);color:var(--orange);border-radius:5px;font-family:'JetBrains Mono',monospace;font-weight:700;">PW</span>
+      <a href="${c.pw}" target="_blank" style="font-size:11px;color:var(--blue);text-decoration:none;">▶ Watch</a>
+      <button class="adj-btn" style="width:26px;height:26px;border-radius:7px;border:1px solid var(--border);background:var(--s1);color:var(--text);cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:all 0.2s;" onclick="adjLec('${sub}',${i},-1)">−</button>
+      <span style="font-family:'JetBrains Mono',monospace;font-size:12px;width:48px;text-align:center;">${c.done}/${c.total}</span>
+      <button class="adj-btn" style="width:26px;height:26px;border-radius:7px;border:1px solid var(--border);background:var(--s1);color:var(--text);cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:all 0.2s;" onclick="adjLec('${sub}',${i},1)">+</button>
+      <span style="font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--dim2);width:50px;text-align:right;">${Math.max(0,c.total-c.done)} left</span>
+      <button style="background:rgba(255,51,85,0.1);border:1px solid rgba(255,51,85,0.2);color:var(--red);border-radius:6px;padding:3px 8px;font-size:10px;cursor:pointer;" onclick="delChapter('${sub}',${i})">✕</button>
+    </div>
+  `).join('');
+}
+window.adjLec=(sub,i,d)=>{if(!D.lectures)return;const c=D.lectures[sub][i];c.done=Math.max(0,Math.min(c.total,c.done+d));save('lectures',D.lectures);renderLectures(sub);updateDash();};
+window.delChapter=(sub,i)=>{D.lectures[sub].splice(i,1);save('lectures',D.lectures);renderLectures(sub);};
+window.addChapter=()=>{const sub=document.getElementById('lec-add-sub').value,name=document.getElementById('lec-add-name').value.trim(),total=parseInt(document.getElementById('lec-add-total').value)||10;if(!name)return;if(!D.lectures[sub])D.lectures[sub]=[];D.lectures[sub].push({name,done:0,total,pw:'https://www.physicswallah.live/'});save('lectures',D.lectures);document.getElementById('lec-add-name').value='';document.getElementById('lec-add-total').value='';renderLectures(sub);showToast('📚 Chapter added!');};
+
+// ===== TESTS =====
+function renderTests(){
+  const el=document.getElementById('test-list');if(!el)return;
+  const tests=D.tests||[];
+  if(!tests.length){el.innerHTML='<p style="color:var(--dim2);font-size:13px;">No tests logged yet.</p>';return;}
+  el.innerHTML=[...tests].reverse().map((t,ri)=>{
+    const i=tests.length-1-ri,pct=Math.round(t.score/t.max*100),cls=pct>=75?'sc-g':pct>=50?'sc-y':'sc-r';
+    return `<div class="test-row"><span class="test-date">${t.date}</span><span class="test-name">${t.name}</span><span class="test-badge ${t.type==='mains'?'badge-mains':'badge-adv'}">${t.type==='mains'?'MAINS':'ADV'}</span><span class="test-pct ${cls}">${pct}%</span><span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--dim2);">${t.score}/${t.max}</span><button class="btn btn-ghost btn-xs" onclick="delTest(${i})">✕</button></div>`;
+  }).join('');
+}
+window.addTest=()=>{const date=document.getElementById('t-date').value,name=document.getElementById('t-name').value.trim(),score=parseInt(document.getElementById('t-score').value),max=parseInt(document.getElementById('t-max').value)||300,type=document.getElementById('t-type').value;if(!date||!name||isNaN(score))return;if(!D.tests)D.tests=[];D.tests.push({date,name,score,max,type});save('tests',D.tests);document.getElementById('t-name').value='';document.getElementById('t-score').value='';renderTests();updateDash();showToast('📝 Test logged!');};
+window.delTest=i=>{D.tests.splice(i,1);save('tests',D.tests);renderTests();updateDash();};
+
+// ===== NOTES =====
+let currentNote='phy';
+window.switchNote=(sub,el)=>{currentNote=sub;document.querySelectorAll('.notes-tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');const editor=document.getElementById('notes-editor');if(editor)editor.value=D.notes&&D.notes[sub]||'';};
+window.saveNote=()=>{if(!D.notes)D.notes={};D.notes[currentNote]=document.getElementById('notes-editor').value;save('notes',D.notes);document.getElementById('notes-saved').textContent='Saved ✓';};
+window.copyNotes=()=>{navigator.clipboard.writeText(document.getElementById('notes-editor').value);showToast('📋 Notes copied!');};
+
+// ===== FRIENDS =====
+function renderFriends(){
+  const el=document.getElementById('friends-list');if(!el)return;
+  const friends=D.friends||[];
+  if(!friends.length){el.innerHTML='<p style="color:var(--dim2);font-size:13px;">No friends yet. Add your squad or share the invite link!</p>';return;}
+  el.innerHTML=friends.map((f,i)=>{
+    const onlineKey=Object.keys(onlineUsers).find(k=>onlineUsers[k].name===f.name.split(' ')[0]);
+    const ou=onlineKey?onlineUsers[onlineKey]:null;
+    const liveStatus=ou?ou.status:'offline';
+    const si=STATUS_INFO[liveStatus]||STATUS_INFO.offline;
+    const isStudying=liveStatus==='studying';
+    const studyStart=ou?ou.studyStart:null;
+    let studyTimeStr='';
+    if(isStudying&&studyStart){const secs=Math.floor((Date.now()-studyStart)/1000);const h=Math.floor(secs/3600),m=Math.floor((secs%3600)/60),s=secs%60;studyTimeStr=`${h>0?h+'h ':''}${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;}
+    const lecDone=(D.lectures?['phy','chem','math'].reduce((a,sub)=>a+(D.lectures[sub]||[]).reduce((b,c)=>b+c.done,0),0):f.lecs)||f.lecs||0;
+    return `<div class="friend-card" onclick="toggleFriendExpand(${i})">
+      <div class="f-av-wrap">
+        <div class="f-av" style="background:${f.color}22;color:${f.color};">${f.avatar||'👤'}</div>
+        <div class="f-status-dot" style="background:${si.c};box-shadow:0 0 5px ${si.c};"></div>
+      </div>
+      <div class="f-body">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <div class="f-name">${f.name}</div>
+          ${isStudying?`<div class="live-badge"><div class="ld"></div>LIVE</div>`:''}
+          ${studyTimeStr?`<div class="study-timer-live">⏱ ${studyTimeStr}</div>`:''}
+        </div>
+        <div class="f-bio">${f.bio||'JEE 2026 Aspirant'}</div>
+        ${ou&&ou.topic?`<div class="f-topic">📖 ${ou.topic}</div>`:''}
+        <div class="f-stats-row">
+          <div class="f-stat-chip"><span>⏰</span><span class="val" style="color:var(--green);">${f.hours||0}h</span><span style="font-size:10px;color:var(--dim2);">today</span></div>
+          <div class="f-stat-chip"><span>🍅</span><span class="val" style="color:var(--orange);">${ou?ou.pomosToday||0:f.pomos||0}</span><span style="font-size:10px;color:var(--dim2);">pomos</span></div>
+          <div class="f-stat-chip"><span>📚</span><span class="val" style="color:var(--blue);">${f.lecs||0}</span><span style="font-size:10px;color:var(--dim2);">lecs</span></div>
+        </div>
+      </div>
+      <button class="btn btn-ghost btn-xs" onclick="event.stopPropagation();delFriend(${i})">✕</button>
+    </div>
+    <div class="f-expand" id="fex-${i}">
+      <div class="section-label">Full Details</div>
+      <div class="f-detail-grid">
+        <div class="f-detail-item"><div class="f-detail-val" style="color:var(--green);">${f.hours||0}h</div><div class="f-detail-lbl">Hours Today</div></div>
+        <div class="f-detail-item"><div class="f-detail-val" style="color:var(--orange);">${ou?ou.pomosToday||0:f.pomos||0}</div><div class="f-detail-lbl">Pomos</div></div>
+        <div class="f-detail-item"><div class="f-detail-val" style="color:var(--blue);">${f.lecs||0}</div><div class="f-detail-lbl">Lectures</div></div>
+        <div class="f-detail-item"><div class="f-detail-val" style="color:var(--purple);">${f.streak||0}</div><div class="f-detail-lbl">Streak</div></div>
+        <div class="f-detail-item"><div class="f-detail-val" style="color:var(--yellow);">${f.tests||0}</div><div class="f-detail-lbl">Tests</div></div>
+        <div class="f-detail-item"><div class="f-detail-val" style="color:var(--red);">${studyTimeStr||'—'}</div><div class="f-detail-lbl">Live Timer</div></div>
+      </div>
+    </div>`;
+  }).join('');
+  renderInviteList();
+  renderDashSquad();
+}
+window.toggleFriendExpand=i=>{const el=document.getElementById('fex-'+i);if(el)el.classList.toggle('open');};
+window.openOverlay=id=>document.getElementById(id).classList.add('open');
+window.closeOverlay=id=>document.getElementById(id).classList.remove('open');
+window.addFriend=()=>{const n=document.getElementById('f-name').value.trim(),h=parseInt(document.getElementById('f-hours').value)||0,l=parseInt(document.getElementById('f-lecs').value)||0,p=parseInt(document.getElementById('f-pomos').value)||0,s=document.getElementById('f-status').value,t=document.getElementById('f-topic').value.trim();if(!n)return;if(!D.friends)D.friends=[];D.friends.push({name:n,hours:h,lecs:l,pomos:p,status:s,topic:t,avatar:AVATARS[Math.floor(Math.random()*AVATARS.length)],color:COLORS[Math.floor(Math.random()*COLORS.length)]});save('friends',D.friends);['f-name','f-hours','f-lecs','f-pomos','f-topic'].forEach(id=>document.getElementById(id).value='');closeOverlay('friend-modal');renderFriends();showToast('👥 Friend added to squad!');};
+window.delFriend=i=>{D.friends.splice(i,1);save('friends',D.friends);renderFriends();};
+
+// ===== LEADERBOARD =====
+function renderLeaderboard(){
+  const el=document.getElementById('lb-list');if(!el)return;
+  const metric=document.getElementById('lb-metric')?.value||'hours';
+  const myEntry={name:(D.name||ME?.displayName||'You').split(' ')[0],photo:ME?.photoURL||'',emoji:D.emoji||'😎',hours:D.hoursToday||0,pomos:D.pomosToday||0,lecs:totalLecDone(),streak:Object.keys(D.streakDays||{}).length,isMe:true};
+  const allEntries=[myEntry,...(D.friends||[]).map(f=>{const ou=Object.values(onlineUsers).find(u=>u.name===f.name.split(' ')[0]);return{name:f.name.split(' ')[0],avatar:f.avatar,color:f.color,hours:f.hours||0,pomos:ou?ou.pomosToday||0:f.pomos||0,lecs:f.lecs||0,streak:f.streak||0,isMe:false};})];
+  const sorted=[...allEntries].sort((a,b)=>b[metric]-a[metric]);
+  const rankColors=['var(--yellow)','#c0c0d0','#cd7f32'];
+  const rankEmojis=['🥇','🥈','🥉'];
+  el.innerHTML=sorted.map((e,i)=>`
+    <div class="lb-row${i<3?' rank'+(i+1):''}">
+      <div class="lb-rank">${i<3?rankEmojis[i]:'#'+(i+1)}</div>
+      <div class="lb-av">${e.photo?`<img src="${e.photo}" alt="">`:e.avatar||e.emoji||'👤'}</div>
+      <div class="lb-info">
+        <div class="lb-name">${e.name}${e.isMe?' (You)':''}</div>
+        <div class="lb-sub">${metric==='hours'?e.hours+'h today':metric==='pomos'?e.pomos+' pomos':metric==='lecs'?e.lecs+' lectures':e.streak+' day streak'}</div>
+      </div>
+      <div class="lb-score" style="color:${i===0?'var(--yellow)':i===1?'#c0c0d0':i===2?'#cd7f32':'var(--orange)'};">${e[metric]}</div>
+    </div>
+  `).join('');
+}
+
+// ===== CHAT =====
+let currentCh='general';
+window.switchCh=(ch,el)=>{currentCh=ch;document.querySelectorAll('.dc-channel').forEach(c=>c.classList.remove('active'));el.classList.add('active');document.getElementById('dc-ch-name').textContent=ch;document.getElementById('dc-ch-desc').textContent=CH_DESC[ch]||'';document.getElementById('dc-inp').placeholder=`Message #${ch}...`;};
+function renderChatFromDB(msgs){
+  const el=document.getElementById('dc-msgs');if(!el)return;
+  const chMsgs=Object.values(msgs).filter(m=>m.channel===currentCh).sort((a,b)=>a.ts-b.ts);
+  el.innerHTML=chMsgs.map(m=>{
+    const isMine=ME&&m.uid===ME.uid;
+    return `<div class="dc-msg${isMine?' mine':''}">
+      <div class="dc-msg-av">${m.photo?`<img src="${m.photo}" alt="">`:m.emoji||'👤'}</div>
+      <div class="dc-msg-right">
+        <div class="dc-msg-header">
+          <span class="dc-msg-name${isMine?' me':''}">${m.name}</span>
+          <span class="dc-msg-time">${new Date(m.ts).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})}</span>
+        </div>
+        <div class="dc-msg-text">${m.text}</div>
+        <div class="dc-msg-reactions">
+          ${['👍','🔥','💀','🧠'].map(e=>`<div class="dc-reaction" onclick="addReaction('${m.ts}','${e}')">${e}</div>`).join('')}
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  el.scrollTop=el.scrollHeight;
+}
+window.sendMsg=()=>{const inp=document.getElementById('dc-inp'),t=inp.value.trim();if(!t||!ME)return;push(ref(db,'chat'),{uid:ME.uid,name:(D.name||ME.displayName).split(' ')[0],photo:ME.photoURL||'',emoji:D.emoji||'😎',text:t,channel:currentCh,ts:Date.now()});inp.value='';};
+window.addEmoji=e=>{const inp=document.getElementById('dc-inp');inp.value+=e;inp.focus();};
+window.addReaction=(ts,e)=>{showToast(e+' reacted!');};
+
+// ===== GROUP STUDY =====
+window.toggleRoom=()=>{
+  get(ref(db,'room')).then(snap=>{
+    const room=snap.val();
+    if(room&&room.active){set(ref(db,'room'),{active:false});showToast('Session ended!');}
+    else{const topic=document.getElementById('room-topic-inp').value.trim()||'Group Study';const sub=document.getElementById('room-sub').value;set(ref(db,'room'),{active:true,topic,sub,startedBy:(D.name||ME?.displayName||'Me').split(' ')[0],ts:Date.now()});playHornSound();showToast('🧑‍💻 Session started! Squad notified! 📣');}
+  });
+};
+function renderRoomFromDB(room){
+  const te=document.getElementById('room-title'),me=document.getElementById('room-meta'),be=document.getElementById('room-btn'),ue=document.getElementById('room-users');
+  if(!te)return;
+  if(room&&room.active){te.textContent=room.topic;me.textContent=`${SUB_N[room.sub]||'Study'} · Started by ${room.startedBy}`;be.textContent='⏹ End';be.className='btn btn-red';}
+  else{te.textContent='No Active Session';me.textContent='Start a session below';be.textContent='▶ Start';be.className='btn btn-green';}
+  if(ue){const all=[{name:(D.name||ME?.displayName||'You').split(' ')[0],photo:ME?.photoURL||'',emoji:D.emoji||'😎',isMe:true},...(D.friends||[]).filter((_,i)=>D.invites&&D.invites[i]).map(f=>({name:f.name.split(' ')[0],avatar:f.avatar,color:f.color}))];
+    ue.innerHTML=all.map(u=>`
+      <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
+        <div style="width:56px;height:56px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:26px;position:relative;overflow:hidden;background:var(--s3);${room&&room.active?'box-shadow:0 0 20px rgba(0,232,135,0.3);border:2px solid var(--green);':''}">${u.photo?`<img src="${u.photo}" style="width:100%;height:100%;object-fit:cover;border-radius:14px;">`:u.avatar||u.emoji||'👤'}</div>
+        <div style="font-size:11px;color:var(--dim2);font-family:'JetBrains Mono',monospace;">${u.name}</div>
+        ${room&&room.active?`<div style="font-size:9px;color:var(--green);font-family:'JetBrains Mono',monospace;">● live</div>`:''}
+      </div>
+    `).join('');}
+  const dse=document.getElementById('dash-session-mini');
+  if(dse){if(room&&room.active)dse.innerHTML=`<div style="display:flex;align-items:center;gap:10px;padding:10px;background:rgba(0,232,135,0.06);border:1px solid rgba(0,232,135,0.15);border-radius:10px;"><span style="font-size:18px;">🧑‍💻</span><div><div style="font-size:13px;font-weight:700;">${room.topic}</div><div style="font-size:10px;color:var(--dim2);margin-top:2px;font-family:'JetBrains Mono',monospace;">Active — join now!</div></div></div>`;else dse.innerHTML='<p style="font-size:13px;color:var(--dim2);">No active session</p>';}
+}
+function renderInviteList(){
+  const el=document.getElementById('invite-list');if(!el)return;
+  el.innerHTML=(D.friends||[]).map((f,i)=>`
+    <div style="display:flex;align-items:center;gap:12px;padding:12px 15px;background:var(--s2);border-radius:12px;border:1px solid var(--border);margin-bottom:7px;">
+      <div style="width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;background:${f.color}22;color:${f.color};">${f.avatar||'👤'}</div>
+      <div style="flex:1;font-size:13px;font-weight:600;">${f.name}</div>
+      <button class="btn btn-sm ${D.invites&&D.invites[i]?'btn-green':'btn-ghost'}" onclick="toggleInvite(${i})">${D.invites&&D.invites[i]?'✓ In':'Invite'}</button>
+    </div>
+  `).join('')||'<p style="font-size:13px;color:var(--dim2);">Add friends to invite them!</p>';
+}
+window.toggleInvite=i=>{if(!D.invites)D.invites={};D.invites[i]=!D.invites[i];save('invites',D.invites);renderInviteList();};
+
+// ===== DARES =====
+function defDares(){return[{emoji:'🤸',text:'Do 30 jumping jacks NOW',trigger:'Miss any 1hr session'},{emoji:'🧊',text:'Drink full cold glass of water',trigger:'Miss morning session'},{emoji:'📵',text:'No phone for 2 hours',trigger:'Miss 2 tasks'},{emoji:'✍️',text:'Write "I will not waste time" 50x',trigger:'Evening session missed'},{emoji:'🎤',text:'Explain topic loud to yourself 5min',trigger:'Below 40% on test'},{emoji:'💪',text:'20 pushups before next session',trigger:'Miss any session'},{emoji:'🚶',text:'10 min walk no phone',trigger:'Sitting 3+ hrs straight'}];}
+function renderDares(){
+  const el=document.getElementById('dare-pool');if(!el)return;
+  el.innerHTML=(D.dares||[]).map((d,i)=>`<div class="dare-item"><span class="dare-emoji">${d.emoji}</span><div class="dare-info"><div class="dare-text">${d.text}</div><div class="dare-trigger">${d.trigger}</div></div><button class="btn btn-ghost btn-xs" onclick="delDare(${i})">✕</button></div>`).join('');
+  const dw=document.getElementById('dare-who');
+  if(dw)dw.innerHTML='<option value="me">For Me</option>'+(D.friends||[]).map(f=>`<option value="${f.name}">For ${f.name.split(' ')[0]}</option>`).join('');
+  renderDareHistory();
+}
+window.spinDare=()=>{const dares=D.dares||[];if(!dares.length)return;const btn=document.getElementById('spin-btn');btn.style.transform='rotate(720deg)';btn.style.transition='transform 0.6s ease';setTimeout(()=>{btn.style.transform='';const d=dares[Math.floor(Math.random()*dares.length)];D.activeDare=d;const box=document.getElementById('dare-active-box');box.classList.add('show');document.getElementById('da-emoji').textContent=d.emoji;document.getElementById('da-text').textContent=d.text;document.getElementById('da-sub').textContent=d.trigger;if(!D.dareHistory)D.dareHistory=[];D.dareHistory.unshift({...d,date:new Date().toLocaleDateString()});save('activeDare',d);save('dareHistory',D.dareHistory);updateDash();showToast('🎲 Dare assigned! You better complete it 😈');},700);};
+window.dismissDare=()=>{D.activeDare=null;document.getElementById('dare-active-box').classList.remove('show');save('activeDare',null);updateDash();};
+window.addDare=()=>{const e=document.getElementById('dare-emoji-inp').value.trim()||'🎯',t=document.getElementById('dare-text-inp').value.trim(),tr=document.getElementById('dare-trig-inp').value.trim();if(!t)return;if(!D.dares)D.dares=[];D.dares.push({emoji:e,text:t,trigger:tr||'Custom'});save('dares',D.dares);['dare-emoji-inp','dare-text-inp','dare-trig-inp'].forEach(id=>document.getElementById(id).value='');renderDares();};
+window.delDare=i=>{D.dares.splice(i,1);save('dares',D.dares);renderDares();};
+function renderDareHistory(){const el=document.getElementById('dare-history');if(!el)return;el.innerHTML=(D.dareHistory||[]).slice(0,5).map(d=>`<div style="padding:7px 0;border-bottom:1px solid var(--border);font-size:12px;display:flex;justify-content:space-between;">${d.emoji} ${d.text}<span style="color:var(--dim);font-size:10px;">${d.date}</span></div>`).join('')||'<p style="font-size:12px;color:var(--dim2);">No dares yet!</p>';}
+
+// ===== GOALS & HABITS =====
+function defHabits(){return[{text:'Study 8+ hours',done:false},{text:'Morning revision',done:false},{text:'Complete all tasks',done:false},{text:'Solve 10 PYQs',done:false}];}
+function renderHabits(){
+  const el=document.getElementById('habit-list');if(!el)return;
+  el.innerHTML=(D.habits||[]).map((h,i)=>`<div class="habit-row"><div class="habit-check${h.done?' done':''}" onclick="toggleHabit(${i})">${h.done?'✓':''}</div><span class="habit-name">${h.text}</span><button class="btn btn-ghost btn-xs" onclick="delHabit(${i})">✕</button></div>`).join('')||'<p style="color:var(--dim2);font-size:13px;">No habits yet!</p>';
+}
+window.toggleHabit=i=>{D.habits[i].done=!D.habits[i].done;save('habits',D.habits);renderHabits();};
+window.addHabit=()=>{const t=document.getElementById('habit-inp').value.trim();if(!t)return;if(!D.habits)D.habits=[];D.habits.push({text:t,done:false});save('habits',D.habits);document.getElementById('habit-inp').value='';renderHabits();};
+window.delHabit=i=>{D.habits.splice(i,1);save('habits',D.habits);renderHabits();};
+function renderGoals(){
+  const el=document.getElementById('goal-list');if(!el)return;
+  el.innerHTML=(D.goals||[]).map((g,i)=>`<div class="habit-row"><div class="habit-check${g.done?' done':''}" onclick="toggleGoal(${i})">${g.done?'✓':''}</div><span class="habit-name">${g.text}</span>${g.deadline?`<span style="font-size:11px;color:var(--dim2);font-family:'JetBrains Mono',monospace;">${g.deadline}</span>`:''}<button class="btn btn-ghost btn-xs" onclick="delGoal(${i})">✕</button></div>`).join('')||'<p style="color:var(--dim2);font-size:13px;">No goals yet!</p>';
+}
+window.toggleGoal=i=>{D.goals[i].done=!D.goals[i].done;save('goals',D.goals);renderGoals();};
+window.addGoal=()=>{const t=document.getElementById('goal-inp').value.trim(),d=document.getElementById('goal-deadline').value;if(!t)return;if(!D.goals)D.goals=[];D.goals.push({text:t,deadline:d,done:false});save('goals',D.goals);document.getElementById('goal-inp').value='';renderGoals();};
+window.delGoal=i=>{D.goals.splice(i,1);save('goals',D.goals);renderGoals();};
+
+// ===== STREAKS =====
+function renderStreak(){
+  const el=document.getElementById('streak-grid');if(!el)return;
+  const days=D.streakDays||{};
+  const today=new Date();
+  const cells=[];
+  for(let i=27;i>=0;i--){const d=new Date(today);d.setDate(d.getDate()-i);const key=d.toISOString().split('T')[0];const isToday=i===0;cells.push(`<div class="streak-day${days[key]?' done':''}${isToday?' today':''}" title="${key}"></div>`);}
+  el.innerHTML=cells.join('');
+  const doneKeys=Object.keys(days).sort();
+  let current=0,best=0,temp=0,total=Object.keys(days).length;
+  for(let i=0;i<doneKeys.length;i++){if(i===0||(new Date(doneKeys[i])-new Date(doneKeys[i-1]))===86400000){temp++;}else temp=1;if(temp>best)best=temp;}
+  // current streak from today backwards
+  const todayStr=today.toISOString().split('T')[0];
+  let d2=new Date(today);
+  while(days[d2.toISOString().split('T')[0]]){current++;d2.setDate(d2.getDate()-1);}
+  document.getElementById('streak-current').textContent=current;
+  document.getElementById('streak-best').textContent=best;
+  document.getElementById('streak-total').textContent=total;
+  document.getElementById('dash-streak-mini').innerHTML=`<div style="font-family:'Clash Display',sans-serif;font-size:36px;color:var(--orange);">${current} 🔥</div><div style="font-size:12px;color:var(--dim2);">day streak — best: ${best}</div>`;
+}
+
+// ===== RESOURCES =====
+const catC={video:'rgba(255,107,43,0.15)',notes:'rgba(77,159,255,0.15)',test:'rgba(155,109,255,0.15)',book:'rgba(0,232,135,0.15)',tool:'rgba(255,208,96,0.15)'};
+const catT={video:'var(--orange)',notes:'var(--blue)',test:'var(--purple)',book:'var(--green)',tool:'var(--yellow)'};
+const catL={video:'VIDEO',notes:'NOTES',test:'TEST',book:'BOOK',tool:'TOOL'};
+function defResources(){return[{name:'Physics Wallah Arjuna',url:'https://www.physicswallah.live/',emoji:'🔥',cat:'video'},{name:'JEE Main PYQs',url:'https://jeemain.nta.nic.in/',emoji:'📝',cat:'test'},{name:'HC Verma Solutions',url:'https://hcverma.in/',emoji:'📚',cat:'book'},{name:'Brilliant.org',url:'https://brilliant.org/',emoji:'🧠',cat:'tool'},{name:'Allen DLP Notes',url:'https://allen.ac.in/',emoji:'📄',cat:'notes'},{name:'JEE Advanced PYQs',url:'https://jeeadv.ac.in/',emoji:'🎯',cat:'test'}];}
+function renderResources(){
+  const el=document.getElementById('res-grid');if(!el)return;
+  el.innerHTML=(D.resources||[]).map((r,i)=>`<div class="res-card" onclick="${r.url?`window.open('${r.url}','_blank')`:'void(0)'}"><button class="res-del" onclick="event.stopPropagation();delRes(${i})">✕</button><div class="res-icon">${r.emoji}</div><div class="res-name">${r.name}</div><div class="res-url">${r.url||'No link'}</div><div><span class="res-tag" style="background:${catC[r.cat]};color:${catT[r.cat]};">${catL[r.cat]}</span></div></div>`).join('');
+}
+window.addResource=()=>{const n=document.getElementById('r-name').value.trim(),u=document.getElementById('r-url').value.trim(),e=document.getElementById('r-emoji').value.trim()||'🔗',c=document.getElementById('r-cat').value;if(!n)return;if(!D.resources)D.resources=[];D.resources.push({name:n,url:u,emoji:e,cat:c});save('resources',D.resources);['r-name','r-url','r-emoji'].forEach(id=>document.getElementById(id).value='');renderResources();showToast('🔗 Resource added!');};
+window.delRes=i=>{D.resources.splice(i,1);save('resources',D.resources);renderResources();};
+
+// ===== SPOTIFY =====
+window.setPl=(el,emoji,name,desc,url)=>{document.getElementById('sp-link').value=url;document.getElementById('sp-main-btn').href=url;document.getElementById('np-art').textContent=emoji;document.getElementById('np-title').textContent=name;document.getElementById('np-artist').textContent=desc;document.querySelectorAll('.pl-card').forEach(c=>c.classList.remove('active'));el.classList.add('active');};
+window.openSpotify=()=>{let l=document.getElementById('sp-link').value.trim();if(!l){window.open('https://open.spotify.com','_blank');return;}if(!l.startsWith('http'))l='https://'+l;window.open(l,'_blank');};
+
+// ===== WHITE NOISE =====
+let noiseCtx=null,noiseNode=null,noiseGain=null,currentNoise=null;
+const NOISE_TYPES={rain:'rain',forest:'forest',ocean:'ocean',fire:'fire',cafe:'cafe',wind:'wind',thunder:'thunder',white:'white'};
+window.toggleNoise=type=>{
+  document.querySelectorAll('.noise-btn').forEach(b=>b.classList.remove('playing'));
+  if(currentNoise===type){stopNoise();currentNoise=null;return;}
+  stopNoise();currentNoise=type;
+  document.getElementById('noise-'+type).classList.add('playing');
+  try{
+    noiseCtx=new AudioContext();noiseGain=noiseCtx.createGain();noiseGain.gain.value=parseFloat(document.getElementById('noise-vol').value||0.5);noiseGain.connect(noiseCtx.destination);
+    const buf=noiseCtx.createBuffer(1,noiseCtx.sampleRate*3,noiseCtx.sampleRate);const data=buf.getChannelData(0);
+    for(let i=0;i<data.length;i++){let v=Math.random()*2-1;if(type==='rain')v=v*0.8*(Math.random()>0.95?3:1);else if(type==='ocean'){v=Math.sin(i/500)*0.3+v*0.4;}else if(type==='wind')v=v*0.5*Math.sin(i/2000+1);noiseNode=null;data[i]=v;}
+    noiseNode=noiseCtx.createBufferSource();noiseNode.buffer=buf;noiseNode.loop=true;noiseNode.connect(noiseGain);noiseNode.start();
+  }catch(e){}
+};
+function stopNoise(){if(noiseNode){try{noiseNode.stop();noiseNode.disconnect();}catch(e){}}if(noiseGain){try{noiseGain.disconnect();}catch(e){}}if(noiseCtx){try{noiseCtx.close();}catch(e){}}noiseCtx=null;noiseNode=null;noiseGain=null;}
+window.setNoiseVol=v=>{if(noiseGain)noiseGain.gain.value=parseFloat(v);};
+
+// ===== ALARMS =====
+let alarmCheckerInterval=null;
+function renderAlarms(){const el=document.getElementById('alarm-list');if(!el)return;el.innerHTML=(D.alarms||[]).map((a,i)=>`<div style="display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--s2);border-radius:10px;border:1px solid var(--border);margin-bottom:6px;"><span style="font-family:'JetBrains Mono',monospace;font-size:14px;color:var(--orange);">${a.time}</span><span style="flex:1;font-size:13px;">${a.label}</span><button class="btn btn-ghost btn-xs" onclick="delAlarm(${i})">✕</button></div>`).join('')||'<p style="font-size:13px;color:var(--dim2);">No alarms set.</p>';}
+window.addAlarm=()=>{const t=document.getElementById('alarm-time').value,l=document.getElementById('alarm-label').value.trim()||'Study Reminder';if(!t)return;if(!D.alarms)D.alarms=[];D.alarms.push({time:t,label:l});save('alarms',D.alarms);document.getElementById('alarm-time').value='';document.getElementById('alarm-label').value='';renderAlarms();showToast('⏰ Alarm set for '+t);};
+window.delAlarm=i=>{D.alarms.splice(i,1);save('alarms',D.alarms);renderAlarms();};
+function checkAlarms(){const now=new Date();const timeStr=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');(D.alarms||[]).forEach(a=>{if(a.time===timeStr&&!a.fired){a.fired=true;playAlarmSound();showToast('⏰ '+a.label+'! Time to study!');setTimeout(()=>{a.fired=false;},70000);}});}
+alarmCheckerInterval=setInterval(checkAlarms,30000);
+
+// ===== PROFILE =====
+function renderProfile(){
+  document.getElementById('profile-name-disp').textContent=D.name||ME?.displayName||'Your Name';
+  document.getElementById('profile-bio-disp').textContent=D.bio||'Add a bio...';
+  document.getElementById('profile-college-disp').textContent='🎯 Target: '+(D.targetCollege||'IIT Bombay');
+  document.getElementById('profile-av-big').innerHTML=ME?.photoURL?`<img src="${ME.photoURL}" alt="">`:(D.emoji||'😎');
+  document.getElementById('prof-lecs').textContent=totalLecDone();
+  document.getElementById('prof-pomos').textContent=D.pomosTotal||0;
+  document.getElementById('prof-tests').textContent=(D.tests||[]).length;
+  // emoji picker
+  const ep=document.getElementById('emoji-picker');
+  if(ep)ep.innerHTML=AVATARS.map(e=>`<span class="ep-emoji" onclick="pickEmoji('${e}')">${e}</span>`).join('');
+  document.getElementById('pe-name').value=D.name||ME?.displayName||'';
+  document.getElementById('pe-bio').value=D.bio||'';
+  document.getElementById('pe-college').value=D.targetCollege||'IIT Bombay';
+}
+window.pickEmoji=e=>{D.emoji=e;document.getElementById('profile-av-big').textContent=e;save('emoji',e);updateSidebarUser(ME);};
+window.saveProfile=()=>{D.name=document.getElementById('pe-name').value.trim()||D.name;D.bio=document.getElementById('pe-bio').value.trim();D.targetCollege=document.getElementById('pe-college').value.trim();save('name',D.name);save('bio',D.bio);save('targetCollege',D.targetCollege);updateSidebarUser(ME);renderProfile();closeOverlay('profile-edit-modal');showToast('✅ Profile saved!');};
+
+// ===== SETTINGS / WALLPAPER =====
+const WALLPAPERS=['https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=1600','https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600','https://images.unsplash.com/photo-1534796636912-3b95b3ab5986?w=1600','https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=1600','https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1600','https://images.unsplash.com/photo-1485470733090-0aae1788d5af?w=1600','https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=1600','https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1600'];
+function renderWallpaperPicker(){const el=document.getElementById('wp-grid');if(!el)return;el.innerHTML=WALLPAPERS.map(url=>`<div class="wp-item${D.wallpaper===url?' active':''}" style="background-image:url('${url}')" onclick="setWP('${url}')"></div>`).join('');}
+window.setWP=url=>{D.wallpaper=url;save('wallpaper',url);applyWallpaper(url);renderWallpaperPicker();showToast('🖼 Wallpaper set!');};
+window.setCustomWP=()=>{const url=document.getElementById('wp-url').value.trim();if(!url)return;setWP(url);};
+window.clearWP=()=>{D.wallpaper='';save('wallpaper','');applyWallpaper('');showToast('Wallpaper cleared!');};
+function applyWallpaper(url){const el=document.getElementById('wallpaper');if(el){if(url){el.style.backgroundImage=`url('${url}')`;el.style.opacity='0.12';}else{el.style.backgroundImage='none';el.style.opacity='0';}}}
+
+// ===== DASHBOARD UPDATE =====
+function renderDashSquad(){
+  const el=document.getElementById('dash-squad');if(!el)return;
+  const myEntry={name:(D.name||ME?.displayName||'You').split(' ')[0],photo:ME?.photoURL||'',emoji:D.emoji||'😎',hours:D.hoursToday||0,isMe:true,studyStart:D.status==='studying'?Date.now():null};
+  const all=[myEntry,...(D.friends||[]).map(f=>{const ou=Object.values(onlineUsers).find(u=>u.name===f.name.split(' ')[0]);return{name:f.name.split(' ')[0],avatar:f.avatar,color:f.color,hours:f.hours||0,isMe:false,studyStart:ou&&ou.status==='studying'?ou.studyStart:null,isLive:ou&&ou.status==='studying'};})].sort((a,b)=>b.hours-a.hours);
+  el.innerHTML=all.slice(0,5).map((e,i)=>{
+    let timerStr='';
+    if(e.studyStart){const secs=Math.floor((Date.now()-e.studyStart)/1000);const h=Math.floor(secs/3600),m=Math.floor((secs%3600)/60),s=secs%60;timerStr=`${h>0?h+'h ':''}${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;}
+    return `<div class="dash-friend-row">
+      <span style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--dim2);width:20px;">#${i+1}</span>
+      <div class="dash-av">${e.photo?`<img src="${e.photo}" alt="">`:e.avatar||e.emoji||'👤'}</div>
+      <div class="dash-fn">${e.name}${e.isMe?' (You)':''}</div>
+      ${e.isLive||e.isMe&&D.status==='studying'?`<div class="live-badge"><div class="ld"></div>LIVE</div>`:''}
+      ${timerStr?`<div class="study-timer-live">⏱ ${timerStr}</div>`:`<span style="font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--green);">${e.hours}h</span>`}
+    </div>`;
+  }).join('')||'<p style="font-size:13px;color:var(--dim2);">Add friends to see leaderboard!</p>';
+}
+
+function updateDash(){
+  const done=(D.schedule||[]).filter(s=>s.done).length;
+  document.getElementById('d-tasks').textContent=done;
+  document.getElementById('d-lec').textContent=totalLecLeft();
+  document.getElementById('d-tests').textContent=(D.tests||[]).length;
+  document.getElementById('d-pomos').textContent=D.pomosToday||0;
+  ['phy','chem','math'].forEach(s=>{const p=lecPct(s);const pf=document.getElementById('pf-'+s),pp=document.getElementById('pp-'+s);if(pf)pf.style.width=p+'%';if(pp)pp.textContent=p+'%';});
+  if(D.activeDare){const dd=document.getElementById('dash-dare-mini');if(dd)dd.innerHTML=`<div style="display:flex;align-items:center;gap:10px;padding:10px;background:rgba(255,51,85,0.07);border-radius:9px;"><span style="font-size:22px;">${D.activeDare.emoji}</span><div style="font-size:13px;font-weight:700;color:var(--red);">${D.activeDare.text}</div></div>`;}
+}
+
+// ===== RENDER ALL =====
+function renderAll(){
+  renderSchedule();renderTodos();
+  if(D.lectures){['phy','chem','math'].forEach(renderLectures);}
+  renderTests();renderFriends();renderDashSquad();renderDares();renderResources();renderInviteList();renderHabits();renderGoals();renderAlarms();renderWallpaperPicker();updateDash();renderPomoStreak();
+  const ne=document.getElementById('notes-editor');if(ne&&D.notes)ne.value=D.notes[currentNote]||'';
+}
+
+// ===== TOAST =====
+window.showToast=msg=>{const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3500);};
+
+// Init
+const td=document.getElementById('t-date');if(td)td.valueAsDate=new Date();
+const gd=document.getElementById('goal-deadline');if(gd)gd.valueAsDate=new Date(Date.now()+30*86400000);
+</script>
+</body>
+</html>
